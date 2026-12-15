@@ -1,26 +1,40 @@
-# Cria uma release no GitHub sempre que uma tag vX.Y.Z é enviada.
+# Cria uma release no GitHub quando a versão do package.json muda na branch main
+# (ou manualmente em Actions → Release → Run workflow).
 # Compila o AppImage (Linux) e o instalador + versão portátil (Windows) e anexa à release.
-# As notas vêm de .github/release-notes/<tag>.md (se existir).
+# A tag vX.Y.Z é criada pela própria release. As notas vêm de .github/release-notes/vX.Y.Z.md.
 name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json', '.github/workflows/release.yml', '.github/release-notes/**']
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Tag existente (ex.: v1.3.0)'
-        required: true
 
 permissions:
   contents: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      exists: ${{ steps.v.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; echo "Release $TAG já existe."; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+
   linux:
+    needs: check
+    if: needs.check.outputs.exists != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ github.event.inputs.tag || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -30,10 +44,11 @@ jobs:
         with: { name: linux, path: dist/*.AppImage }
 
   windows:
+    needs: check
+    if: needs.check.outputs.exists != 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ github.event.inputs.tag || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -43,23 +58,21 @@ jobs:
         with: { name: windows, path: 'dist/*.exe' }
 
   release:
-    needs: [linux, windows]
+    needs: [check, linux, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ github.event.inputs.tag || github.ref }}' }
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
       - name: Notas da versão
-        id: notes
         shell: bash
         run: |
-          TAG="${{ github.event.inputs.tag || github.ref_name }}"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          TAG="${{ needs.check.outputs.tag }}"
           if [ -f ".github/release-notes/$TAG.md" ]; then cp ".github/release-notes/$TAG.md" notes.md; else echo "Clippy Companion $TAG" > notes.md; fi
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.notes.outputs.tag }}
-          name: Clippy Companion ${{ steps.notes.outputs.tag }}
+          tag_name: ${{ needs.check.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Clippy Companion ${{ needs.check.outputs.tag }}
           body_path: notes.md
           files: out/*
