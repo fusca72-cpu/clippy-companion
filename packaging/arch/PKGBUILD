@@ -1,0 +1,74 @@
+# Maintainer: você <you@localhost>
+# PKGBUILD "in-tree": rode `makepkg -si` dentro de packaging/arch/ do projeto.
+pkgname=clippy-companion
+pkgver=1.3.0
+pkgrel=1
+pkgdesc="Clippy flutuando na área de trabalho (KDE Plasma 6 / Wayland via XWayland), com reações ao contexto"
+arch=('x86_64')
+license=('MIT')
+depends=('electron' 'acl' 'systemd')
+optdepends=(
+  'qt6-tools: qdbus6 para aplicar a regra do KWin (o app tem alternativa via D-Bus)'
+  'kconfig: kwriteconfig6/kreadconfig6 para instalar a regra de janela do KWin'
+  'kdotool: alternativa ao script do KWin para detectar a janela ativa'
+  'playerctl: depurar MPRIS na linha de comando (o app usa D-Bus direto)'
+  'ollama-rocm: chat com IA local (AMD); ou ollama-cuda (NVIDIA) / ollama (CPU)'
+)
+makedepends=('npm' 'gcc' 'make')
+install=clippy-companion.install
+backup=()
+options=('!strip' '!debug')
+source=()
+sha256sums=()
+
+_src() { realpath "$startdir/../.."; }
+
+prepare() {
+  local s
+  s="$(_src)"
+  rm -rf "$srcdir/app"
+  mkdir -p "$srcdir/app/assets" "$srcdir/app/packaging"
+  # copia só o necessário (packaging/arch fica de fora: é onde o makepkg está rodando)
+  cp -r "$s"/package.json "$s"/src "$s"/config "$s"/clippy-inputd "$s"/README.md "$srcdir/app/"
+  [[ -f "$s/package-lock.json" ]] && cp "$s/package-lock.json" "$srcdir/app/"
+  cp "$s"/assets/clippy-sheet.png "$s"/assets/sheet-meta.json "$s"/assets/icon.png "$srcdir/app/assets/"
+  cp -r "$s"/packaging/clippy-companion.sh "$s"/packaging/clippy-companion.desktop "$s"/packaging/kde "$s"/packaging/shell "$srcdir/app/packaging/"
+  cp -r "$s"/bin "$srcdir/app/"
+  rm -f "$srcdir/app/clippy-inputd/clippy-inputd"
+  # permissões normais, venham os arquivos de onde vierem (arquivos 0600 deixavam o app sem conseguir ler o main.js)
+  chmod -R u+rwX,go+rX,go-w "$srcdir/app"
+}
+
+build() {
+  cd "$srcdir/app"
+  # só dependências de runtime (dbus-next, puro JS); o Electron vem do pacote 'electron' do Arch
+  npm install --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
+  make -C clippy-inputd CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
+}
+
+package() {
+  cd "$srcdir/app"
+  local dest="$pkgdir/usr/lib/$pkgname"
+  install -d "$dest"
+  cp -r package.json src config node_modules "$dest/"
+  install -Dm644 assets/clippy-sheet.png "$dest/assets/clippy-sheet.png"
+  install -Dm644 assets/sheet-meta.json "$dest/assets/sheet-meta.json"
+  install -Dm644 assets/icon.png "$dest/assets/icon.png"
+
+  install -Dm755 packaging/clippy-companion.sh "$pkgdir/usr/bin/clippy-companion"
+  install -Dm644 packaging/clippy-companion.desktop "$pkgdir/usr/share/applications/clippy-companion.desktop"
+  install -Dm644 assets/icon.png "$pkgdir/usr/share/icons/hicolor/96x96/apps/clippy-companion.png"
+  install -Dm644 packaging/kde/clippy-companion.kwinrule "$pkgdir/usr/share/$pkgname/clippy-companion.kwinrule"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  # clippy-notify (avisar o Clippy de eventos, ex.: git commit) + hooks de shell
+  install -Dm755 bin/clippy-notify "$pkgdir/usr/bin/clippy-notify"
+  install -Dm644 packaging/shell/clippy-git.bash "$pkgdir/usr/share/$pkgname/shell/clippy-git.bash"
+  install -Dm644 packaging/shell/clippy-git.fish "$pkgdir/usr/share/$pkgname/shell/clippy-git.fish"
+
+  # garante que tudo do app seja legível por qualquer usuário (diretórios 755, arquivos 644)
+  find "$dest" -type d -exec chmod 755 {} +
+  find "$dest" -type f -exec chmod 644 {} +
+
+  # daemon + serviço systemd + regra udev + usuário de sistema
+  make -C clippy-inputd DESTDIR="$pkgdir" PREFIX=/usr install
+}

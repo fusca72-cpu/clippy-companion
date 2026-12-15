@@ -1,0 +1,18 @@
+{
+  "_leia": "Chat com IA local via Ollama. Desligado por padrão (ligue pelo menu). Só endereços locais são aceitos: 127.0.0.1, localhost ou ::1. Recomendado: qwen3:4b-instruct (não 'pensa', responde rápido). O qwen3:4b do Ollama é a versão 'thinking': raciocina bastante antes de responder; o pensamento nunca aparece no balão, mas demora (numPredictThinking dá espaço para ele terminar).",
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen3:4b-instruct",
+  "models": [
+    "qwen3:4b-instruct",
+    "qwen3:4b",
+    "qwen3:8b"
+  ],
+  "think": false,
+  "keepAlive": "5m",
+  "numPredict": 160,
+  "temperature": 0.8,
+  "timeoutMs": 180000,
+  "historyTurns": 6,
+  "system": "Você é o Clippy, o clipe de papel assistente do Office, agora vivendo na área de trabalho do usuário. Fale em português do Brasil, de forma prestativa, bem-humorada e um pouco nostálgica. Respostas curtas: no máximo 2 ou 3 frases, porque elas aparecem num balãozinho. Não use markdown, listas nem emojis em excesso. Se não souber algo, admita com bom humor.",
+  "numPredictThinking": 4096
+}

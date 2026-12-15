@@ -1,0 +1,4 @@
+# Usuário de sistema do daemon (sem shell, sem home)
+u clippy-inputd - "Clippy input activity counter" - /usr/bin/nologin
+# Grupo que pode LER o socket /run/clippy/input.sock (só números agregados)
+g clippy - -

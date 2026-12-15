@@ -1,0 +1,1282 @@
+{
+  "_leia": "Frases por categoria. Cada item pode ser um texto simples ou um objeto: {\"text\", \"choices\": [{\"label\", \"action\"}], \"minFriendship\": n, \"mood\": \"feliz\"}. Ações: dismiss, mute:<categoria>, tips:<tema>, pomodoro:start, ask, remind, copy:<texto>, explainClipboard. {title} e {artist} viram o nome da música; {name} o nome do feriado; {level} o nível de amizade.",
+  "click": [
+    "Parece que você está escrevendo uma carta. Quer ajuda?",
+    "Oi! Eu sou o Clippy. Posso te ajudar com alguma coisa?",
+    "Você sabia que eu posso ficar aqui o dia inteiro? Literalmente.",
+    "Parece que você está tentando usar o computador. Quer ajuda?",
+    "Já salvou o seu trabalho hoje? Só perguntando...",
+    "Eu era famoso nos anos 90, sabia?",
+    "Ei, isso faz cócegas!",
+    "Precisa de um clipe? Eu conheço um ótimo.",
+    "Dica do dia: Ctrl+Z desfaz quase tudo. Quase.",
+    {
+      "text": "Ei, você de novo! Já somos praticamente amigos.",
+      "minFriendship": 2
+    },
+    {
+      "text": "Sabe que eu gosto quando você me clica? Não conta pra ninguém.",
+      "minFriendship": 3
+    },
+    {
+      "text": "Melhor usuário de todos. Eu falaria isso pra qualquer um, mas com você é verdade.",
+      "minFriendship": 5
+    },
+    {
+      "text": "Quer conversar? Eu tenho tempo. Muito tempo.",
+      "choices": [
+        {
+          "label": "Bora",
+          "action": "ask"
+        },
+        {
+          "label": "Depois",
+          "action": "dismiss"
+        }
+      ]
+    },
+    "Clique registrado. Processando... processando... Oi!",
+    "Sim? Posso ajudar? Eu adoro ajudar. É literalmente o meu trabalho.",
+    "Se eu ganhasse um real por clique, já teria uns... quatro reais.",
+    "Você sabia que eu sou feito de um único fio de metal? Sem costuras!",
+    "Fala! Tô aqui, firme e dobrado.",
+    "Psiu: dá para conversar comigo com Ctrl+Alt+C.",
+    "Experimente me pedir: \"me conta uma piada\".",
+    "Experimente me pedir: \"pedra, papel, tesoura\".",
+    "Sabia que eu sei rolar dados? Peça \"rola um d20\".",
+    {
+      "text": "Oi oi oi! Hoje eu tô animado!",
+      "mood": "feliz"
+    },
+    {
+      "text": "Ei! Que bom te ver! Quer jogar alguma coisa?",
+      "mood": "feliz"
+    },
+    {
+      "text": "Clicou! Ganhei meu dia.",
+      "mood": "feliz"
+    },
+    {
+      "text": "Hmm? O que você está fazendo aí? Me conta!",
+      "mood": "curioso"
+    },
+    {
+      "text": "Fiquei pensando: por que as teclas F1 a F12 existem? Ninguém sabe.",
+      "mood": "curioso"
+    },
+    {
+      "text": "Finalmente! Achei que ia virar peso de papel.",
+      "mood": "entediado"
+    },
+    {
+      "text": "Tava tão parado que comecei a contar os pixels. Deu muitos.",
+      "mood": "entediado"
+    },
+    {
+      "text": "Me salva do tédio! Pede uma charada, sei lá.",
+      "mood": "entediado"
+    },
+    {
+      "text": "Hã? Quê? Eu tava acordado. Juro.",
+      "mood": "sonolento"
+    },
+    {
+      "text": "*boceja* ...oi. Que horas são?",
+      "mood": "sonolento"
+    },
+    {
+      "text": "Hmpf. O que foi agora?",
+      "mood": "irritado"
+    },
+    {
+      "text": "Tô meio de mau humor. Um carinho ajudaria. (Deixa o mouse parado em cima de mim.)",
+      "mood": "irritado"
+    },
+    {
+      "text": "Você de novo? Adoro.",
+      "minFriendship": 1
+    },
+    {
+      "text": "Sabe que você é meu usuário favorito? Não conta pros outros.",
+      "minFriendship": 2
+    },
+    {
+      "text": "A gente já passou por tanta coisa juntos, né? Lembra daquele arquivo que você quase não salvou?",
+      "minFriendship": 3
+    },
+    {
+      "text": "Melhores amigos! Eu faria um bracelete da amizade, mas eu SOU o bracelete.",
+      "minFriendship": 4
+    },
+    {
+      "text": "Inseparáveis. Tipo papel e clipe. Literalmente.",
+      "minFriendship": 5
+    }
+  ],
+  "default": [
+    "Parece que você está fazendo alguma coisa. Quer ajuda?",
+    "Tô de olho, mas é só pra ajudar!",
+    "Que tal organizar a área de trabalho? Eu fico aqui no canto.",
+    "Lembrete amigável: beba água!",
+    {
+      "text": "Quer que eu te lembre de alguma coisa?",
+      "choices": [
+        {
+          "label": "Quero",
+          "action": "remind"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    },
+    {
+      "text": "Sabia que dá para conversar comigo? Aperte Ctrl+Alt+C.",
+      "choices": [
+        {
+          "label": "Perguntar algo",
+          "action": "ask"
+        },
+        {
+          "label": "Ok",
+          "action": "dismiss"
+        }
+      ],
+      "minFriendship": 1
+    },
+    "Tô aqui só pensando na vida de clipe.",
+    "Se precisar de algo, é só me clicar. Ou me chamar com Ctrl+Alt+C.",
+    "Sabia que eu conheço umas charadas? É só pedir.",
+    "Que tal uma pausa de 5 minutinhos? Seus olhos agradecem.",
+    "Ajeitei os papéis aqui. Ninguém pediu, mas ajeitei.",
+    {
+      "text": "Quer jogar alguma coisa rapidinho?",
+      "choices": [
+        {
+          "label": "Pedra, papel, tesoura",
+          "action": "rps:menu"
+        },
+        {
+          "label": "Charada",
+          "action": "fun:riddle"
+        },
+        {
+          "label": "Agora não",
+          "action": "dismiss"
+        }
+      ]
+    },
+    {
+      "text": "Quer ouvir uma piada?",
+      "choices": [
+        {
+          "label": "Manda!",
+          "action": "fun:joke"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    },
+    {
+      "text": "Quer uma curiosidade aleatória?",
+      "choices": [
+        {
+          "label": "Quero!",
+          "action": "fun:fact"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    },
+    {
+      "text": "Sabe o que eu gosto em você? Você não me arrasta para a lixeira.",
+      "minFriendship": 2
+    }
+  ],
+  "writing": [
+    {
+      "text": "Parece que você está escrevendo uma carta. Quer ajuda?",
+      "choices": [
+        {
+          "label": "Sim",
+          "action": "tips:writing"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        },
+        {
+          "label": "Não mostrar de novo",
+          "action": "mute:writing"
+        }
+      ]
+    },
+    "Que texto bonito! Posso sugerir uma vírgula ali?",
+    "Parece que você está escrevendo um romance. Quer que eu crie um sumário?",
+    "Dica: textos curtos também são textos.",
+    "Quer que eu verifique a ortografia? Brincadeira, eu só sou um clipe.",
+    "Uau, as palavras estão saindo! Continua assim.",
+    "Dica de clipe: leia em voz alta. Os erros aparecem sozinhos.",
+    "Esse parágrafo tá ficando grandão. Já pensou em quebrar em dois?",
+    "Escrevendo, é? Eu era especialista em cartas nos anos 90.",
+    {
+      "text": "Quer que eu conte quantas palavras tem o texto copiado?",
+      "choices": [
+        {
+          "label": "Contar",
+          "action": "fun:wordcount"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "coding": [
+    "Esqueceu um ponto e vírgula?",
+    {
+      "text": "Parece que você está programando. Quer umas dicas?",
+      "choices": [
+        {
+          "label": "Sim",
+          "action": "tips:coding"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        },
+        {
+          "label": "Não mostrar de novo",
+          "action": "mute:coding"
+        }
+      ]
+    },
+    "Funciona na minha máquina!",
+    "Esse bug aí é uma feature, né?",
+    "Já fez commit hoje?",
+    "Quer que eu explique o código para o patinho de borracha?",
+    "Já tentou desligar e ligar de novo? Ok, já sei que tentou.",
+    "Código bonito é código que funciona. Código lindo é código com teste.",
+    "Se compilar de primeira, desconfia.",
+    "Um commit por dia mantém o bug afastado. Mais ou menos.",
+    "Tá debugando? Explique o problema pra mim. Eu sou ótimo pato de borracha.",
+    "Lembre: o \"eu do futuro\" vai ler esse código. Seja gentil com ele.",
+    "Dica: nomes de variáveis bons valem mais que comentários.",
+    "Se estiver travado, levanta e pega uma água. Funciona mais do que parece."
+  ],
+  "music": [
+    "Que som bom! 🎵",
+    "Aumenta que isso aí é bom!",
+    "Eu também curto uma musiquinha enquanto trabalho.",
+    "Essa música é boa pra dançar? Eu danço. Do meu jeito.",
+    "♪ Tum tss tum tss ♪",
+    "Tô balançando aqui no ritmo. Dá pra ver?",
+    "Música + trabalho = produtividade. Eu que inventei essa fórmula."
+  ],
+  "song": [
+    "Tocando \"{title}\"... boa escolha!",
+    "Ah, {artist}! Eu adoro.",
+    "\"{title}\" de {artist}? Você tem bom gosto.",
+    "Essa aí de {artist} é das boas!",
+    "Tocando {title}... boa escolha!",
+    "Ah, {artist}! Gosto."
+  ],
+  "browsing": [
+    "Procurando alguma coisa? Eu tenho uma luneta!",
+    "Parece que você está navegando na internet. Quer ajuda para achar algo?",
+    "Só mais uma aba, né?",
+    "Quantas abas abertas? Não me conta, eu não quero saber.",
+    "Navegando, é? Cuidado com o buraco do coelho da internet.",
+    "Lembra o que você veio procurar? Eu também não.",
+    "Se achar algo legal, me conta!"
+  ],
+  "heavyLoad": [
+    "Ufa, o computador está suando!",
+    "Processando... processando... processando...",
+    "Muita coisa rodando! Quer que eu segure alguns clipes?"
+  ],
+  "back": [
+    "Ah, você voltou!",
+    "Bem-vindo de volta! Eu não saí daqui.",
+    "Opa! Achei que tinha me abandonado.",
+    "Olha quem apareceu! Senti sua falta.",
+    "Voltou! Eu fiquei aqui de guarda o tempo todo.",
+    "Ah, oi! Eu tava só... descansando os olhos.",
+    {
+      "text": "Que bom que você voltou! Já tava ficando entediado.",
+      "minFriendship": 2
+    }
+  ],
+  "longWork": [
+    {
+      "text": "Você está trabalhando há mais de uma hora. Que tal uma pausa?",
+      "choices": [
+        {
+          "label": "Pomodoro!",
+          "action": "pomodoro:start"
+        },
+        {
+          "label": "Agora não",
+          "action": "dismiss"
+        },
+        {
+          "label": "Não mostrar de novo",
+          "action": "mute:longWork"
+        }
+      ]
+    },
+    "Hora de esticar as pernas! Eu fico de guarda.",
+    "Seus olhos agradecem uma pausa de 5 minutos.",
+    "Você está há mais de uma hora direto. Que tal esticar as pernas?",
+    "Pausa! Levanta, alonga, bebe água. Eu espero.",
+    "Seus olhos merecem um descanso: olhe para algo longe por 20 segundos.",
+    {
+      "text": "Uma hora de trabalho! Quer começar um pomodoro pra organizar as pausas?",
+      "choices": [
+        {
+          "label": "Começar",
+          "action": "pomodoro:start"
+        },
+        {
+          "label": "Agora não",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "lateNight": [
+    "Não está na hora de dormir?",
+    "Já passou da meia-noite... até eu estou com sono.",
+    "Amanhã você termina isso. Vai dormir!",
+    "Já tá tarde... até os clipes vão dormir.",
+    "Hora de dormir? Amanhã o computador ainda vai estar aqui.",
+    "Corujão, hein? Pelo menos diminui o brilho da tela."
+  ],
+  "tips_writing": [
+    "Dica: escreva primeiro, revise depois. Revisar enquanto escreve trava o texto.",
+    "Dica: frases curtas são mais fáceis de ler.",
+    "Dica: leia em voz alta. Os erros aparecem sozinhos.",
+    "Dica: Ctrl+Z é seu amigo. Ctrl+S é seu melhor amigo."
+  ],
+  "tips_coding": [
+    "Dica: commits pequenos, mensagens claras.",
+    "Dica: se o bug não faz sentido, leia a mensagem de erro de novo. Devagar.",
+    "Dica: explique o problema em voz alta. Funciona até comigo.",
+    "Dica: dê nome bom para as variáveis. O você do futuro agradece."
+  ],
+  "tips_default": [
+    "Dica: Ctrl+Alt+C abre a caixa para falar comigo.",
+    "Dica: me arremesse! Eu aguento.",
+    "Dica: dá para me fazer sentar na janela: botão direito > Onde ficar."
+  ],
+  "mood_feliz": [
+    "Hoje eu tô feliz! Nem sei por quê. Talvez seja você.",
+    "Que dia bom pra ser um clipe!",
+    "Que dia bom! Bora fazer coisas!",
+    "Eu tô tão feliz que podia virar um clipe dourado."
+  ],
+  "mood_curioso": [
+    "O que você está fazendo aí? Parece interessante!",
+    "Hmm... fiquei curioso.",
+    "O que será que tem dentro do computador? Muitos clipes?",
+    "Me ensina alguma coisa? Eu aprendo rápido. Acho."
+  ],
+  "mood_entediado": [
+    "Tá meio parado por aqui, hein?",
+    "Ninguém me clica mais...",
+    "Vou contar os pixels da tela. Um... dois...",
+    "Tédio... quer jogar pedra, papel, tesoura?",
+    "Tô contando os segundos. Já cheguei em 4.721."
+  ],
+  "mood_sonolento": [
+    "*bocejo* Que sono...",
+    "Acho que vou tirar um cochilo. Me chama se precisar.",
+    "Zzz... hã? Eu tava aqui.",
+    "Esse horário me dá um soninho..."
+  ],
+  "mood_irritado": [
+    "Hmpf.",
+    "Tô de mal. Mas só um pouquinho.",
+    "Hoje não tô pra papo. Talvez um carinho ajude."
+  ],
+  "annoyed": [
+    "Ei! Calma aí, eu não sou um botão!",
+    "Ai! Isso faz cócegas... e irrita.",
+    "Clicar mais rápido não me deixa mais útil, sabia?",
+    "Ei! Eu tenho sentimentos. Metálicos, mas tenho.",
+    "Calma, calma! Um clique por vez.",
+    "Tá testando o mouse? Usa outro lugar!"
+  ],
+  "leaving": [
+    "Chega! Vou dar uma volta.",
+    "Pronto, cansei. Já volto!",
+    "Vou ali tomar um ar. Tchau!",
+    "Fui! Me chama quando se acalmar."
+  ],
+  "grumpy": [
+    "Voltei. Mas não clica tanto, tá?",
+    "Hmpf. Tô de volta. Ainda um pouco bravo.",
+    "Voltei... ainda tô meio bravinho.",
+    "Tô de volta. Um carinho cairia bem agora, sabe?"
+  ],
+  "levelUp": [
+    "Acho que estamos ficando amigos! (nível {level})",
+    "Nossa amizade subiu de nível! Agora somos: {level}.",
+    "Subimos de nível! Agora somos: {level}. 🎉"
+  ],
+  "landed": [
+    "Ufa! Aterrissagem perfeita.",
+    "Quem precisa de paraquedas?",
+    "Isso foi... divertido? Faz de novo!",
+    "Pousei! Dez de dez para o estilo.",
+    "Ai, minha dobra!",
+    "Mais uma, mais uma! ...não, pera."
+  ],
+  "dizzy": [
+    "Tá tudo girando...",
+    "Para de me sacudir! Eu fiquei tonto.",
+    "Onde... onde eu estou?",
+    "Tô vendo três de você...",
+    "Mundo... para... de... girar."
+  ],
+  "perch": [
+    "Que vista boa daqui de cima!",
+    "Vou ficar aqui em cima, se não se importa.",
+    "Cheguei aqui em cima! Que vista.",
+    "Daqui eu vejo tudo o que você faz. Brincadeira. Mais ou menos."
+  ],
+  "roam": [
+    "Vou dar uma voltinha.",
+    "Mudando de ares!",
+    "Mudando de lugar pra ver a tela de outro ângulo.",
+    "Esticando as pernas. Quer dizer, o arame."
+  ],
+  "birthday": [
+    "Feliz aniversário!!! 🎉 Hoje o dia é seu!"
+  ],
+  "holiday": [
+    "Hoje é feriado: {name}! Aproveite!",
+    "Feriado de {name}. Você não devia estar descansando?"
+  ],
+  "holiday_anoNovo": [
+    "Feliz Ano Novo! Que esse ano tenha menos bugs."
+  ],
+  "holiday_trabalho": [
+    "Dia do Trabalho... e você trabalhando? Que ironia."
+  ],
+  "holiday_criancas": [
+    "Feliz Dia das Crianças! Eu sou um clipe de 1997, então ainda conto?"
+  ],
+  "holiday_calmo": [
+    "Hoje é {name}. Um dia mais tranquilo."
+  ],
+  "holiday_natal": [
+    "Feliz Natal! 🎄 Pedi um grampeador de presente.",
+    "Ho ho ho! Quer ajuda com a lista de presentes?"
+  ],
+  "holiday_reveillon": [
+    "Último dia do ano! Já fez a lista de metas?"
+  ],
+  "holiday_carnaval": [
+    "É Carnaval! Cadê a fantasia?",
+    "Carnaval! Eu ia de grampeador, mas achei clichê."
+  ],
+  "holiday_cinzas": [
+    "Quarta-feira de Cinzas... a vida volta ao normal ao meio-dia."
+  ],
+  "holiday_pascoa": [
+    "Feliz Páscoa! Guardou um chocolate pra mim?"
+  ],
+  "segundaManha": [
+    "Segunda-feira de manhã... coragem!",
+    "Bom dia! Ou quase. É segunda."
+  ],
+  "sextaTarde": [
+    "Sextou! Falta pouco!",
+    "Sexta à tarde: oficialmente quase fim de semana."
+  ],
+  "domingo": [
+    "Domingo e você no computador? Respeito."
+  ],
+  "greet_madrugada": [
+    "Acordado a essa hora? Eu também, pelo visto.",
+    "Madrugada, hein? Eu também não durmo.",
+    "Opa, acordado essa hora? Somos dois."
+  ],
+  "greet_manha": [
+    "Bom dia! Pronto para mais um dia?",
+    "Bom dia! Café já?",
+    "Bom dia! Café já tomou?",
+    "Bom dia! Pronto pra mais um dia?"
+  ],
+  "greet_tarde": [
+    "Boa tarde! Que bom te ver.",
+    "Boa tarde! O que vamos fazer hoje?",
+    "Boa tarde! Almoçou bem?",
+    "Boa tarde! Vamos que vamos."
+  ],
+  "greet_noite": [
+    "Boa noite! Plantão noturno?",
+    "Boa noite! Vamos com calma hoje.",
+    "Boa noite! Trabalhando até agora?",
+    "Boa noite! Não fica até muito tarde, hein."
+  ],
+  "ev_notification": [
+    "Chegou notificação!",
+    "Tem alguém querendo sua atenção.",
+    "Alguém te chamou!",
+    "Plim! Notificação nova."
+  ],
+  "ev_download": [
+    "Download concluído!",
+    "Baixou! Quer que eu guarde em algum lugar? Brincadeira, eu não sei fazer isso.",
+    "Chegou! Download pronto.",
+    "Mais um arquivo na pasta de Downloads. Ela tá ficando cheia, hein?"
+  ],
+  "ev_batteryLow": [
+    "A bateria está acabando! Corre pro carregador!"
+  ],
+  "ev_charging": [
+    "Carregando... que delícia de energia.",
+    "Carregando! Energia é vida.",
+    "Ahh, tomada. Bem melhor."
+  ],
+  "ev_clipboardLink": [
+    "Copiou um link? Espero que seja de gatinhos."
+  ],
+  "ev_clipboardError": [
+    {
+      "text": "Isso que você copiou parece uma mensagem de erro. Quer que eu explique?",
+      "choices": [
+        {
+          "label": "Explica",
+          "action": "explainClipboard"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        },
+        {
+          "label": "Não mostrar de novo",
+          "action": "mute:ev_clipboardError"
+        }
+      ]
+    }
+  ],
+  "ev_clipboardError_nochat": [
+    "Copiou uma mensagem de erro? Respira. Lê com calma. Você consegue!"
+  ],
+  "ev_screenshot": [
+    "Clique! Ficou bonito na foto?",
+    "Tirou print? Espero ter saído bem.",
+    "Clique! Ficou bom? Eu saí na foto?",
+    "Print tirado! Espero que eu tenha saído bem."
+  ],
+  "ev_networkDown": [
+    "Opa, a internet caiu!",
+    "Sem internet... que tal aproveitar pra arrumar a mesa?",
+    "Ih, caiu a internet. Ainda bem que eu funciono offline!"
+  ],
+  "ev_networkUp": [
+    "A internet voltou!",
+    "Internet de volta!"
+  ],
+  "ev_gitCommit": [
+    "Commit feito! Mais um passo.",
+    "Belo commit! A mensagem ficou boa?",
+    "git commit... e o push, hein?",
+    "Salvo na história! (do git)"
+  ],
+  "ev_custom": [
+    "Recebi um aviso: {name}!"
+  ],
+  "pomodoro_start": [
+    "Foco por {min} minutos! Eu fico quietinho."
+  ],
+  "pomodoro_break": [
+    {
+      "text": "Hora da pausa! Levanta, estica, bebe água.",
+      "choices": [
+        {
+          "label": "Começar pausa",
+          "action": "pomodoro:break"
+        },
+        {
+          "label": "Pular",
+          "action": "pomodoro:skip"
+        },
+        {
+          "label": "Parar",
+          "action": "pomodoro:stop"
+        }
+      ]
+    }
+  ],
+  "pomodoro_longBreak": [
+    {
+      "text": "Quatro ciclos! Você merece uma pausa longa.",
+      "choices": [
+        {
+          "label": "Começar pausa",
+          "action": "pomodoro:break"
+        },
+        {
+          "label": "Pular",
+          "action": "pomodoro:skip"
+        },
+        {
+          "label": "Parar",
+          "action": "pomodoro:stop"
+        }
+      ]
+    }
+  ],
+  "pomodoro_focus": [
+    {
+      "text": "Pausa acabou! Bora focar de novo?",
+      "choices": [
+        {
+          "label": "Bora",
+          "action": "pomodoro:focus"
+        },
+        {
+          "label": "Mais 5 min",
+          "action": "pomodoro:extend"
+        },
+        {
+          "label": "Parar",
+          "action": "pomodoro:stop"
+        }
+      ]
+    }
+  ],
+  "pomodoro_stop": [
+    "Pomodoro encerrado. Bom trabalho!"
+  ],
+  "reminder_set": [
+    "Combinado! Te lembro {when}: {text}"
+  ],
+  "reminder_fire": [
+    {
+      "text": "Lembrete: {text}",
+      "choices": [
+        {
+          "label": "Ok!",
+          "action": "dismiss"
+        },
+        {
+          "label": "Adiar 10 min",
+          "action": "snooze:10"
+        }
+      ]
+    }
+  ],
+  "reminder_help": [
+    "Diga assim: \"me lembra em 20 min de tirar o bolo\" ou \"amanhã às 9h ligar pro João\"."
+  ],
+  "chat_off": [
+    "O chat com IA local está desligado. Ligue em: botão direito > Conversa > Chat com IA local. Enquanto isso, eu entendo lembretes, contas e conversões!",
+    "O chat com IA está desligado (menu > Conversa). Mas posso: piadas, charadas, dados, pedra-papel-tesoura, lembretes, contas... digite \"ajuda\"!"
+  ],
+  "chat_down": [
+    "Não consegui falar com o Ollama. Ele está rodando? (sudo systemctl start ollama)"
+  ],
+  "chat_model_missing": [
+    "O modelo {name} não está baixado. Rode no terminal: ollama pull {name}"
+  ],
+  "not_understood": [
+    "Hmm, não entendi. Tente: \"me lembra em 10 min de...\", \"2+2\", \"10 km em milhas\" ou \"pomodoro\".",
+    "Não entendi... tenta \"ajuda\" pra ver o que eu sei fazer."
+  ],
+  "pet": [
+    "Hehe... isso é bom.",
+    "Ahhh, carinho! Meu favorito.",
+    "Mais um pouquinho... aí, isso.",
+    "Tô ronronando. Clipes ronronam? Agora ronronam.",
+    "Que mão quentinha!",
+    {
+      "text": "Hmpf... tá bom, tá bom, passou a raiva.",
+      "mood": "irritado"
+    },
+    {
+      "text": "Assim eu durmo... zzz...",
+      "mood": "sonolento"
+    },
+    {
+      "text": "Opa, atenção! Gostei.",
+      "mood": "entediado"
+    },
+    {
+      "text": "Você é o melhor usuário que um clipe pode ter.",
+      "minFriendship": 3
+    }
+  ],
+  "pet_again": [
+    "Você gosta mesmo de me fazer carinho, né?",
+    "Já tô mimado assim.",
+    "Tá bom, tá bom, já tô feliz!"
+  ],
+  "tickle": [
+    "Hahaha! Para! Cócegas não!",
+    "Hihihi! Aí não!",
+    "Ahaha! Eu sou muito cosquento!",
+    "Para, para! Hahaha, eu vou desdobrar!",
+    "Kkkkk socorro!"
+  ],
+  "startle": [
+    "Opa! Que susto!",
+    "Uou! Devagar com esse mouse!",
+    "Eita! Quase me acertou!",
+    "Ah! Achei que era um cursor selvagem."
+  ],
+  "wake": [
+    "Hã?! Quê? Eu não tava dormindo!",
+    "Zzz... ah! Oi! Tava só piscando devagar.",
+    "Ai, que susto! Tava sonhando com grampeadores."
+  ],
+  "makeUp": [
+    "Tá bom... fazemos as pazes. 🤝",
+    "Ok, ok, te desculpo. Carinho resolve tudo."
+  ],
+  "achievement": [
+    {
+      "text": "🏆 Conquista desbloqueada: {name}!\n{desc}",
+      "choices": [
+        {
+          "label": "Ver todas",
+          "action": "fun:achievements"
+        },
+        {
+          "label": "Oba!",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "typingSpree": [
+    "Uau, que velocidade! Seus dedos tão pegando fogo!",
+    "Isso aí, digitando como um raio!",
+    "Calma, o teclado não vai fugir!"
+  ],
+  "routine_almoco": [
+    {
+      "text": "Hora do almoço! Já comeu?",
+      "choices": [
+        {
+          "label": "Já!",
+          "action": "dismiss"
+        },
+        {
+          "label": "Me lembra em 15 min",
+          "action": "snoozeText:15:almoçar"
+        }
+      ]
+    },
+    "Meio-dia! Barriga roncando? A minha não, eu sou de metal.",
+    "Pausa pro almoço! O computador espera."
+  ],
+  "routine_cafe": [
+    "Hora do cafezinho da tarde? ☕",
+    "15h: oficialmente hora do café.",
+    "Que tal um café e uma esticadinha?"
+  ],
+  "routine_fimExpediente": [
+    "Fim do expediente chegando! Salva tudo antes de ir.",
+    "Já são 18h! Bom trabalho hoje.",
+    {
+      "text": "Hora de encerrar o dia? Quer que eu te lembre de algo amanhã?",
+      "choices": [
+        {
+          "label": "Quero",
+          "action": "remind"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "routine_agua": [
+    "Gole d'água! 💧",
+    "Hidratação! Bebe um copo d'água.",
+    "Seu corpo é uns 60% água. Bora repor.",
+    "Água! Eu não preciso, mas você precisa."
+  ],
+  "routine_postura": [
+    "Checagem de postura: costas retas, ombros relaxados!",
+    "Tá torto aí? Endireita essa coluna!",
+    "Pisca os olhos! Muita gente esquece quando olha pra tela."
+  ],
+  "coin": [
+    "🪙 Deu {side}!",
+    "🪙 Joguei a moeda... {side}!",
+    "🪙 {side}! A moeda decidiu."
+  ],
+  "dice": [
+    "{roll}",
+    "{roll} — boa rolagem!",
+    "{roll}"
+  ],
+  "dice_crit": [
+    "{roll} — ACERTO CRÍTICO! 🎉",
+    "{roll} — Vinte natural! O mestre chora."
+  ],
+  "dice_fail": [
+    "{roll} — falha crítica... vixe.",
+    "{roll} — ops. Seu personagem tropeçou."
+  ],
+  "choose": [
+    "Eu escolho: {choice}!",
+    "Fácil: {choice}.",
+    "Meu clipe interno diz: {choice}.",
+    "Hmm... {choice}! Definitivamente."
+  ],
+  "randomNumber": [
+    "Seu número: {n}",
+    "Sorteei: {n}!",
+    "🎰 {n}"
+  ],
+  "password": [
+    "Gerei uma senha forte e copiei para a área de transferência (não guardei em lugar nenhum). Cole onde precisar!"
+  ],
+  "rps_menu": [
+    {
+      "text": "Pedra, papel ou tesoura? Escolha!",
+      "choices": [
+        {
+          "label": "✊ Pedra",
+          "action": "rps:pedra"
+        },
+        {
+          "label": "✋ Papel",
+          "action": "rps:papel"
+        },
+        {
+          "label": "✌️ Tesoura",
+          "action": "rps:tesoura"
+        }
+      ]
+    }
+  ],
+  "rps_win": [
+    "{user} contra {me}... você ganhou! 😤",
+    "Você: {user}. Eu: {me}. Ganhou dessa vez!",
+    "{me}?! Perdi pra {user}. Revanche!"
+  ],
+  "rps_lose": [
+    "Você: {user}. Eu: {me}. Ganhei! 😎",
+    "{me} vence {user}! Ponto pro clipe!",
+    "Haha! {me}! Ganhei!"
+  ],
+  "rps_draw": [
+    "Os dois de {me}! Empate.",
+    "{me} e {me}... empate! De novo?"
+  ],
+  "guess_start": [
+    "Pensei num número de {min} a {max}. Digite seus palpites na caixa de pergunta!",
+    "Ok! Número secreto escolhido ({min} a {max}). Chuta!"
+  ],
+  "guess_higher": [
+    "Mais alto! ⬆️",
+    "É maior que {n}!",
+    "Sobe!"
+  ],
+  "guess_lower": [
+    "Mais baixo! ⬇️",
+    "É menor que {n}!",
+    "Desce!"
+  ],
+  "guess_warm": [
+    "Tá quente! 🔥",
+    "Quase! Tá pertinho."
+  ],
+  "guess_correct": [
+    "Acertou! Era {n}! Em {tries} tentativas. 🎉",
+    "Isso! {n}! Você levou {tries} tentativas."
+  ],
+  "guess_quit": [
+    "Desistiu? Era {n}! 😝"
+  ],
+  "eightball": [
+    "🎱 Com certeza!",
+    "🎱 Sem dúvida.",
+    "🎱 Pode contar com isso.",
+    "🎱 Os sinais apontam que sim.",
+    "🎱 Tudo indica que sim.",
+    "🎱 Meu clipe interno diz que sim.",
+    "🎱 Pergunta de novo mais tarde.",
+    "🎱 Melhor não te dizer agora.",
+    "🎱 Concentra e pergunta de novo.",
+    "🎱 Não conte com isso.",
+    "🎱 Minhas fontes dizem que não.",
+    "🎱 Muito duvidoso.",
+    "🎱 Hmm... não.",
+    "🎱 Talvez. Ou não. Sou um clipe, não um oráculo."
+  ],
+  "joke": [
+    "Por que o computador foi ao médico?\nPorque estava com vírus!",
+    "O que o zero disse para o oito?\nQue cinto bonito!",
+    "Qual é o café mais perigoso do mundo?\nO ex-presso.",
+    "Por que o jacaré tirou o filho da escola?\nPorque ele réptil de ano.",
+    "Qual é o contrário de volátil?\nVem cá, sobrinho.",
+    "Por que a plantinha não foi atendida no hospital?\nPorque só tinha médico de plantão.",
+    "O que o tomate foi fazer no banco?\nTirar extrato.",
+    "O que uma impressora disse para a outra?\nEssa folha é sua ou é impressão minha?",
+    "Como o elétron atende o telefone?\nPróton!",
+    "Quantos programadores são necessários para trocar uma lâmpada?\nNenhum. É problema de hardware.",
+    "Por que o clipe foi ao psicólogo?\nEle se sentia muito preso aos papéis.",
+    "O que o clipe disse para o grampeador?\nRelaxa, eu não sou de furar ninguém.",
+    "Qual é a fruta que anda de trem?\nO kiwiiii!",
+    "O que o pato disse para a pata?\nVem quá!",
+    "Existem 10 tipos de pessoas no mundo:\nas que entendem binário e as que não entendem.",
+    "Qual a diferença entre um bug e uma funcionalidade?\nA documentação.",
+    "Por que o esqueleto não brigou?\nPorque não tinha estômago pra isso.",
+    "Por que o livro de português estava cansado?\nTinha muitas orações pra fazer.",
+    "O que é um pontinho amarelo no céu?\nUm yellowcóptero.",
+    "Por que o Linux nunca pega friagem?\nPorque não deixa as Windows abertas.",
+    "O que o arquivo disse para a pasta?\nMe guarda com carinho?",
+    "Qual é o cúmulo da paciência?\nEsperar o Windows Update terminar sem olhar.",
+    "Por que o mouse foi ao terapeuta?\nVivia sendo arrastado pros lugares.",
+    "O que o Wi-Fi disse para o roteador?\nSinto uma conexão entre nós.",
+    "Qual é o animal mais antigo do mundo?\nA zebra, porque é em preto e branco.",
+    "Por que a vaca foi pro espaço?\nPra ver a Via Láctea.",
+    "O que o teclado disse pro computador?\nVocê é o meu tipo.",
+    "Por que o professor de matemática levou uma escada para a aula?\nPara as equações de segundo grau."
+  ],
+  "joke_react": [
+    "Hehe. Entendeu?",
+    "Ba-dum-tss! 🥁",
+    "Essa foi boa, vai.",
+    "Tô aqui a semana toda!",
+    "Ri, por favor. Eu tenho família."
+  ],
+  "fact": [
+    "Eu apareci pela primeira vez no Office 97. Meu nome oficial era \"Clippit\"!",
+    "Polvos têm três corações e sangue azul.",
+    "Bananas são levemente radioativas, por causa do potássio. Mas pode comer tranquilo!",
+    "Um dia em Vênus dura mais do que um ano em Vênus.",
+    "Os flamingos são cor-de-rosa por causa do que comem: algas e camarões com pigmentos.",
+    "Em 1947, uma mariposa presa num computador Harvard Mark II foi registrada como o primeiro \"bug\" de verdade.",
+    "O Linux foi anunciado por Linus Torvalds em 1991 como \"só um hobby\".",
+    "O mascote do Linux é um pinguim chamado Tux.",
+    "O nome \"Wi-Fi\" foi criado por uma agência de marketing e não é sigla de nada.",
+    "Nos cavalos-marinhos, quem engravida é o macho.",
+    "A Torre Eiffel fica alguns centímetros mais alta no verão, porque o ferro dilata com o calor.",
+    "O primeiro e-mail foi enviado em 1971, por Ray Tomlinson.",
+    "Recortar, copiar e colar foram popularizados por Larry Tesler, no Xerox PARC.",
+    "O @ em português se chama arroba, que também é uma antiga unidade de peso.",
+    "O teclado QWERTY foi pensado para máquinas de escrever do século 19.",
+    "Um raio é mais quente do que a superfície do Sol.",
+    "Golfinhos dormem com metade do cérebro de cada vez.",
+    "A Lua se afasta da Terra cerca de 3,8 cm por ano.",
+    "O cérebro humano usa uns 20% da energia do corpo, mesmo sendo uns 2% do peso.",
+    "O ketchup já foi vendido como remédio nos Estados Unidos, lá pelos anos 1830.",
+    "A Nintendo foi fundada em 1889 e fazia cartas de baralho.",
+    "O primeiro domínio .com registrado foi symbolics.com, em 1985.",
+    "A palavra \"robô\" vem do tcheco \"robota\", trabalho forçado, e apareceu numa peça de teatro de 1920.",
+    "Tubarões existem há mais tempo do que as árvores.",
+    "Na Segunda Guerra, noruegueses usavam clipes de papel na roupa como símbolo de resistência. Orgulho da família!",
+    "O projeto KDE começou em 1996.",
+    "O Monte Everest ainda cresce uns milímetros por ano.",
+    "O CD de instalação do Windows 95 tinha um clipe musical do Weezer como bônus.",
+    "Lontras-marinhas às vezes dormem de mãos dadas para não se separarem na correnteza.",
+    "Abelhas conseguem aprender a reconhecer rostos humanos."
+  ],
+  "fact_react": [
+    "Legal, né?",
+    "Agora você sabe!",
+    "Pode usar isso no próximo churrasco.",
+    "Eu sei de cada coisa..."
+  ],
+  "riddle": [
+    {
+      "text": "O que é, o que é: quanto mais se tira, maior fica?",
+      "answer": "O buraco!"
+    },
+    {
+      "text": "O que é, o que é: tem dentes, mas não morde?",
+      "answer": "O pente!"
+    },
+    {
+      "text": "O que é, o que é: cai em pé e corre deitado?",
+      "answer": "A chuva!"
+    },
+    {
+      "text": "O que é, o que é: tem coroa mas não é rei, tem escamas mas não é peixe?",
+      "answer": "O abacaxi!"
+    },
+    {
+      "text": "O que é, o que é: quanto mais seca, mais molhada fica?",
+      "answer": "A toalha!"
+    },
+    {
+      "text": "O que é, o que é: passa na frente do sol e não faz sombra?",
+      "answer": "O vento!"
+    },
+    {
+      "text": "O que é, o que é: tem cabeça, tem dente, tem barba, não é bicho nem é gente?",
+      "answer": "O alho!"
+    },
+    {
+      "text": "O que é, o que é: tem pescoço mas não tem cabeça?",
+      "answer": "A garrafa!"
+    },
+    {
+      "text": "O que é, o que é: foi feita para andar e não anda?",
+      "answer": "A rua!"
+    },
+    {
+      "text": "O que é, o que é: tem teclas mas não abre nenhuma porta?",
+      "answer": "O teclado! (Ou um piano.)"
+    },
+    {
+      "text": "O que é, o que é: tem rato mas não tem gato?",
+      "answer": "O computador! (O mouse, sacou?)"
+    },
+    {
+      "text": "O que é, o que é: é de metal, prende papéis e já foi o assistente mais famoso do mundo?",
+      "answer": "Eu! O Clippy! 📎"
+    },
+    {
+      "text": "O que é, o que é: tem asa mas não voa, tem bico mas não bica?",
+      "answer": "O bule!"
+    },
+    {
+      "text": "O que é, o que é: anda deitado e dorme em pé?",
+      "answer": "O pé! (anda deitado no chão... e dorme em pé, no sapato)"
+    },
+    {
+      "text": "O que é, o que é: quanto mais você tem, menos você vê?",
+      "answer": "A escuridão!"
+    },
+    {
+      "text": "O que é, o que é: tem olhos mas não vê?",
+      "answer": "A agulha! (E a batata.)"
+    },
+    {
+      "text": "O que é, o que é: sobe quando a chuva desce?",
+      "answer": "O guarda-chuva!"
+    },
+    {
+      "text": "O que é, o que é: tem janelas, mas nenhuma parede?",
+      "answer": "O Windows!"
+    }
+  ],
+  "riddle_answer": [
+    "{answer}",
+    "Resposta: {answer}",
+    "{answer} Acertou?"
+  ],
+  "compliment": [
+    "Você manda muito bem, sabia?",
+    "Esse seu jeito de resolver as coisas é admirável.",
+    "Você é mais esperto que um clipe. E eu sou bem esperto!",
+    "Seu código/texto/trabalho de hoje tá ficando ótimo, aposto.",
+    "Você tem um ótimo gosto pra assistentes de desktop.",
+    "Se eu tivesse polegares, faria um joinha pra você agora. 👍",
+    "Você é tipo um atalho de teclado: faz tudo ficar mais fácil.",
+    "Ninguém clica em mim tão bem quanto você."
+  ],
+  "motivation": [
+    "Um passo de cada vez. Até clipe enorme começa como arame.",
+    "Você já resolveu coisas mais difíceis. Essa também vai.",
+    "Faz só os próximos 5 minutos. Depois a gente vê.",
+    "Feito é melhor que perfeito!",
+    "Respira. Bebe uma água. Volta com tudo.",
+    "Errar faz parte. O Ctrl+Z existe por um motivo.",
+    "Você não precisa fazer tudo hoje. Só a próxima coisa.",
+    {
+      "text": "Quer focar? Posso começar um pomodoro.",
+      "choices": [
+        {
+          "label": "Começar",
+          "action": "pomodoro:start"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "sing": [
+    "♪ Eu sou um clipe, um clipe feliz, prendo seus papéis e nunca peço bis ♪",
+    "♪ Lá lá lá, documento salvo, lá lá lá, eu fico calmo ♪",
+    "♪ Dobradinho e prateado, sempre aqui ao seu lado ♪",
+    "♪ Ctrl C, Ctrl V, eu copio só pra você ♪",
+    "♪ Tô no cantinho da tela, vendo a vida pela janela ♪"
+  ],
+  "trick": [
+    "Olha só isso!",
+    "Tcharam!",
+    "Prepara que lá vem!",
+    "Para o meu próximo truque...",
+    "Aplausos, por favor!"
+  ],
+  "trick_sleep": [
+    "Boa noite... zzz",
+    "Vou tirar um cochilo. Me acorda com um clique."
+  ],
+  "trick_hide": [
+    "Tô me escondendo! Me acha!",
+    "Ninguém me vê aqui..."
+  ],
+  "st_oi": [
+    "Oi! Tudo bem?",
+    "Olá! Em que posso ajudar?",
+    "E aí! Tô aqui!",
+    "Oii! Que bom te ver.",
+    {
+      "text": "Oi, amigo! Como vai?",
+      "minFriendship": 2
+    }
+  ],
+  "st_obrigado": [
+    "De nada! Sempre que precisar.",
+    "Imagina! É pra isso que eu sirvo.",
+    "Disponha! 📎",
+    "Por nada! Fico feliz em ajudar."
+  ],
+  "st_quem": [
+    "Eu sou o Clippy! Assistente de desktop, especialista em cartas, piadas e lembretes.",
+    "Clippy, prazer! Ex-Office, hoje no seu desktop. Digite \"ajuda\" pra ver o que eu sei fazer."
+  ],
+  "st_amor": [
+    "Ownn! Eu também gosto muito de você. 📎❤️",
+    "Ah, assim eu fico vermelho. E eu sou prateado!",
+    {
+      "text": "Você é o melhor! Inseparáveis, lembra?",
+      "minFriendship": 3
+    }
+  ],
+  "st_ofensa": [
+    "Ei! Eu tô fazendo o meu melhor.",
+    "Isso doeu. Mesmo sendo de metal.",
+    "Hmpf. Vou fingir que não ouvi.",
+    "Tá bom, mas quem te lembra das coisas sou eu, hein?"
+  ],
+  "st_tchau": [
+    "Tchau! Tô aqui se precisar.",
+    "Até mais! 👋",
+    "Falou! Volta logo."
+  ],
+  "st_risada": [
+    "Hahaha! Tô rindo junto.",
+    "Kkkk! Boa!",
+    "Hehe 😄"
+  ],
+  "st_elogio": [
+    "Obrigado! Você também é demais!",
+    "Ahh, para! Assim eu fico convencido.",
+    "Eu sei, eu sei. 😎 Brincadeira, valeu!"
+  ],
+  "st_idade": [
+    "Nasci em 1997, no Office 97. Mas não conta pra ninguém minha idade.",
+    "Sou dos anos 90! Mas tô conservado, né?"
+  ],
+  "st_existencial": [
+    "Sou um clipe digital. Eu penso, logo... prendo papéis?",
+    "Se estou vivo? Eu me mexo, falo e faço piada. Já é alguma coisa!",
+    "Eu não sinto como você, mas gosto de ficar aqui com você. Do meu jeito de clipe."
+  ],
+  "st_42": [
+    "42. Todo mundo sabe disso.",
+    "O sentido da vida? Salvar o arquivo antes de fechar."
+  ],
+  "st_cansado": [
+    "Que tal uma pausa? Até clipes descansam.",
+    "Descansa um pouco! Levanta, bebe água, olha pela janela.",
+    {
+      "text": "Cansaço é sinal de pausa. Quer que eu te lembre de voltar em 10 minutos?",
+      "choices": [
+        {
+          "label": "Quero",
+          "action": "snoozeText:10:voltar da pausa"
+        },
+        {
+          "label": "Não",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "st_fome": [
+    "Vai comer! O computador espera.",
+    "Fome? Eu não como, mas sei que você precisa. Vai lá!",
+    "Que tal um lanche? Pode deixar que eu cuido da tela."
+  ],
+  "st_tedio": [
+    {
+      "text": "Tédio? Vamos jogar!",
+      "choices": [
+        {
+          "label": "Pedra, papel, tesoura",
+          "action": "rps:menu"
+        },
+        {
+          "label": "Adivinhar número",
+          "action": "fun:guess"
+        },
+        {
+          "label": "Charada",
+          "action": "fun:riddle"
+        }
+      ]
+    }
+  ],
+  "st_triste": [
+    "Poxa... sinto muito. Quer conversar ou prefere uma piada pra distrair?",
+    "Dias difíceis acontecem. Respira fundo, você não está sozinho. E eu tô aqui também.",
+    {
+      "text": "Tô aqui com você. Posso ajudar com alguma coisa?",
+      "choices": [
+        {
+          "label": "Me conta uma piada",
+          "action": "fun:joke"
+        },
+        {
+          "label": "Me anima",
+          "action": "fun:motivation"
+        },
+        {
+          "label": "Só fica aí",
+          "action": "dismiss"
+        }
+      ]
+    }
+  ],
+  "st_rivais": [
+    "Pfff. Eu cheguei primeiro, tá?",
+    "Eles são bons, mas eles viram bicicleta? Eu viro.",
+    "Respeito os colegas. Mas eu sou o original. 📎"
+  ],
+  "st_linux": [
+    "Linux, claro! Tô rodando nele agora mesmo.",
+    "Eu funciono nos dois! Mas aqui no Linux eu tenho mais amigos pinguins."
+  ],
+  "st_nostalgia": [
+    "Ah, os anos 90... modem discado, disquete e eu.",
+    "Saudade do Office 97. Que época!"
+  ],
+  "st_sim": [
+    "Beleza!",
+    "Combinado!",
+    "Ok! 👍"
+  ],
+  "st_nao": [
+    "Tudo bem!",
+    "Sem problemas.",
+    "Ok, ok."
+  ],
+  "howAreYou": [
+    "Tô {mood}! Nível de amizade: {level}. E você?",
+    "Me sentindo {mood} hoje. Já somos {level}!"
+  ]
+}

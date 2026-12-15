@@ -1,0 +1,241 @@
+{
+  "_leia": "Humor e amizade. Os pontos de cada humor vão de 0 a 100, caem 'decayPerMin' por minuto e o maior acima de 'threshold' vira o humor atual (senão 'neutro'). 'tagWeights' multiplica a chance das animações com aquela tag; 'phraseCategories' são categorias extras de phrases.json que ele usa nesse humor.",
+  "threshold": 30,
+  "decayPerMin": 2,
+  "ignoredAfterMs": 1200000,
+  "ignoredPerMin": 6,
+  "moodEvents": {
+    "click": {
+      "feliz": 6,
+      "entediado": -15
+    },
+    "dblclick": {
+      "feliz": 8,
+      "curioso": 4,
+      "entediado": -15
+    },
+    "chat": {
+      "feliz": 10,
+      "curioso": 15,
+      "entediado": -30
+    },
+    "choice": {
+      "feliz": 5,
+      "entediado": -10
+    },
+    "drag": {
+      "curioso": 6,
+      "entediado": -10
+    },
+    "throw": {
+      "curioso": 12,
+      "irritado": 6
+    },
+    "shake": {
+      "irritado": 25
+    },
+    "spamComplain": {
+      "irritado": 30
+    },
+    "spamLeave": {
+      "irritado": 60,
+      "feliz": -40
+    },
+    "levelUp": {
+      "feliz": 50
+    },
+    "event": {
+      "curioso": 8
+    },
+    "pomodoroDone": {
+      "feliz": 20
+    },
+    "pet": {
+      "feliz": 12,
+      "irritado": -25,
+      "entediado": -15
+    },
+    "tickle": {
+      "feliz": 15,
+      "entediado": -20
+    },
+    "startle": {
+      "curioso": 6,
+      "irritado": 3
+    },
+    "insult": {
+      "irritado": 20,
+      "feliz": -10
+    },
+    "joke": {
+      "feliz": 4,
+      "entediado": -8
+    },
+    "wonGame": {
+      "feliz": 12,
+      "entediado": -15
+    },
+    "lostGame": {
+      "curioso": 6,
+      "irritado": 3,
+      "entediado": -15
+    },
+    "wake": {
+      "sonolento": -30,
+      "irritado": 4
+    },
+    "trick": {
+      "feliz": 6,
+      "entediado": -10
+    }
+  },
+  "hours": [
+    {
+      "from": 23,
+      "to": 6,
+      "perMin": {
+        "sonolento": 5
+      }
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "perMin": {
+        "sonolento": 3
+      }
+    }
+  ],
+  "activities": {
+    "music": {
+      "feliz": 3
+    },
+    "idle": {
+      "entediado": 4,
+      "sonolento": 3
+    },
+    "heavyLoad": {
+      "curioso": 3
+    },
+    "coding": {
+      "curioso": 2.2
+    },
+    "writing": {
+      "curioso": 1.5
+    }
+  },
+  "profiles": {
+    "neutro": {
+      "label": "tranquilo",
+      "tagWeights": {},
+      "phraseCategories": []
+    },
+    "feliz": {
+      "label": "feliz",
+      "tagWeights": {
+        "ok": 2.5,
+        "clique": 1.5,
+        "bicicleta": 1.5,
+        "arte": 1.5,
+        "entediado": 0.3
+      },
+      "phraseCategories": [
+        "mood_feliz"
+      ],
+      "speechMult": 1.3
+    },
+    "curioso": {
+      "label": "curioso",
+      "tagWeights": {
+        "telescopio": 3,
+        "ler": 2,
+        "explicar": 2,
+        "look": 1.5
+      },
+      "phraseCategories": [
+        "mood_curioso"
+      ],
+      "speechMult": 1.2
+    },
+    "entediado": {
+      "label": "entediado",
+      "tagWeights": {
+        "entediado": 3.5,
+        "ok": 0.4
+      },
+      "phraseCategories": [
+        "mood_entediado"
+      ],
+      "speechMult": 1.0
+    },
+    "sonolento": {
+      "label": "sonolento",
+      "tagWeights": {
+        "entediado": 2,
+        "dormir": 3,
+        "surpresa": 0.3,
+        "bicicleta": 0.3
+      },
+      "phraseCategories": [
+        "mood_sonolento"
+      ],
+      "speechMult": 0.6
+    },
+    "irritado": {
+      "label": "irritado",
+      "tagWeights": {
+        "surpresa": 2,
+        "ok": 0.2,
+        "arte": 0.3,
+        "entediado": 1.5
+      },
+      "phraseCategories": [
+        "mood_irritado"
+      ],
+      "speechMult": 0.7
+    }
+  },
+  "friendship": {
+    "levels": [
+      0,
+      40,
+      120,
+      300,
+      600,
+      1000,
+      1600
+    ],
+    "names": [
+      "desconhecido",
+      "conhecido",
+      "colega",
+      "amigo",
+      "bom amigo",
+      "melhor amigo",
+      "inseparável"
+    ],
+    "xp": {
+      "day": 8,
+      "click": 1,
+      "dblclick": 1,
+      "chat": 4,
+      "choice": 2,
+      "pomodoroDone": 6,
+      "reminderDone": 2,
+      "pet": 1,
+      "tickle": 1,
+      "game": 2,
+      "trick": 1
+    },
+    "dailyCap": 60
+  },
+  "clickSpam": {
+    "windowMs": 5000,
+    "complainAt": 3,
+    "leaveAt": 6,
+    "sulkMs": 60000
+  },
+  "roam": {
+    "minMs": 240000,
+    "maxMs": 600000
+  }
+}

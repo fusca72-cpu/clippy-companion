@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'">
+<title>Clippy — pergunta</title>
+<link rel="stylesheet" href="ask.css">
+</head>
+<body>
+  <form id="f" autocomplete="off">
+    <label for="q">Pergunte ao Clippy</label>
+    <div class="row">
+      <input id="q" type="text" maxlength="500" placeholder="ex.: me lembra em 20 min de… · 2+2 · 10 km em milhas · pomodoro" autofocus>
+      <button type="submit" title="Enviar (Enter)">➤</button>
+    </div>
+    <small id="hint">Enter envia · Esc fecha</small>
+  </form>
+  <script src="ask.js"></script>
+</body>
+</html>

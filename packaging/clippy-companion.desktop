@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Clippy Companion
+GenericName=Mascote de área de trabalho
+Comment=O Clippy flutuando sobre a área de trabalho
+Exec=clippy-companion
+Icon=clippy-companion
+Terminal=false
+Categories=Utility;
+StartupWMClass=clippy-companion
+X-KDE-StartupNotify=false

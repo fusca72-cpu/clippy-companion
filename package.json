@@ -1,0 +1,100 @@
+{
+  "name": "clippy-companion",
+  "productName": "Clippy Companion",
+  "version": "1.3.0",
+  "description": "Desktop companion (Clippy) para KDE Plasma 6 / Wayland via XWayland",
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "author": "you",
+  "homepage": "https://localhost/clippy-companion",
+  "scripts": {
+    "preprocess": "node scripts/preprocess.js",
+    "dev": "electron . --ozone-platform=x11 --dev",
+    "start": "electron . --ozone-platform=x11",
+    "viewer": "electron . --ozone-platform=x11 --viewer",
+    "test": "node scripts/test-classifier.js && node scripts/test-v12.js && node scripts/test-v12-integracao.js && node scripts/test-apps.js && node scripts/test-v13.js",
+    "build:inputd": "make -C clippy-inputd",
+    "dist": "npm run preprocess && electron-builder --linux AppImage --publish never",
+    "dist:win": "npm run preprocess && electron-builder --win nsis portable --x64 --publish never",
+    "dev:win": "electron . --dev",
+    "dist:win-from-linux": "npm run preprocess && electron-builder --win portable --x64 --publish never -c.win.signAndEditExecutable=false"
+  },
+  "dependencies": {
+    "dbus-next": "^0.10.2"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "build": {
+    "appId": "io.github.clippy.Companion",
+    "productName": "Clippy Companion",
+    "executableName": "clippy-companion",
+    "files": [
+      "src/**/*",
+      "config/**/*",
+      "assets/clippy-sheet.png",
+      "assets/sheet-meta.json",
+      "assets/icon.png",
+      "package.json",
+      "assets/icon-256.png"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "assets/icon.png",
+      "executableArgs": [
+        "--ozone-platform=x11"
+      ],
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "clippy-companion",
+          "Name": "Clippy Companion",
+          "Comment": "O Clippy flutuando sobre a área de trabalho"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "artifactName": "Clippy-Companion-${version}-${arch}.${ext}",
+    "publish": [],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon-256.png",
+      "artifactName": "Clippy-Companion-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Clippy Companion",
+      "language": "1046",
+      "artifactName": "Clippy-Companion-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Clippy-Companion-Portable-${version}.${ext}"
+    }
+  },
+  "desktopName": "clippy-companion.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://localhost/clippy-companion.git"
+  }
+}

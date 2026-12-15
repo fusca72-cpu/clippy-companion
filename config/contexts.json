@@ -1,0 +1,592 @@
+{
+  "_leia": "Mapeamento app -> atividade e reações. 'priority' define a ordem de avaliação (a primeira atividade cujas condições 'when' baterem vence). Condições: app, notApp, minKpm, maxKpm, fallbackActiveMs, mediaPlaying, fullscreen, game, idleMinMs, cpuMinPercent, cpuSustainMs, hours, anyOf. Veja o README.",
+  "tickMs": 2000,
+  "hysteresisMs": 5000,
+  "speech": {
+    "minIntervalMs": 300000,
+    "fastTypingKpm": 150,
+    "checkEveryMs": 60000,
+    "balloonMs": 9000
+  },
+  "nudges": {
+    "longWork": {
+      "activeMs": 3600000,
+      "breakResetMs": 300000,
+      "repeatMs": 1800000,
+      "animation": "alert",
+      "phrases": "longWork"
+    },
+    "lateNight": {
+      "fromHour": 0,
+      "toHour": 5,
+      "repeatMs": 2700000,
+      "animation": "lieDown",
+      "phrases": "lateNight"
+    }
+  },
+  "apps": {
+    "writing": {
+      "classes": [
+        "winword",
+        "notepad",
+        "wordpad",
+        "write",
+        "onenote",
+        "scrivener",
+        "libreoffice",
+        "soffice",
+        "kate",
+        "kwrite",
+        "gedit",
+        "gnome-text-editor",
+        "abiword",
+        "onlyoffice",
+        "wps",
+        "ghostwriter",
+        "marktext",
+        "obsidian",
+        "notion",
+        "typora",
+        "focuswriter",
+        "apostrophe",
+        "calligra"
+      ],
+      "titleKeywords": [
+        "google docs",
+        "documentos google",
+        "notion",
+        "- writer",
+        "libreoffice writer",
+        "overleaf",
+        "word online",
+        "microsoft word",
+        "obsidian"
+      ]
+    },
+    "coding": {
+      "classes": [
+        "devenv",
+        "windowsterminal",
+        "powershell",
+        "pwsh",
+        "cmd",
+        "conhost",
+        "idea64",
+        "pycharm64",
+        "webstorm64",
+        "clion64",
+        "rider64",
+        "notepad++",
+        "sublime_text",
+        "code",
+        "vscodium",
+        "codium",
+        "cursor",
+        "zed",
+        "konsole",
+        "yakuake",
+        "alacritty",
+        "kitty",
+        "foot",
+        "wezterm",
+        "ghostty",
+        "xterm",
+        "gnome-terminal",
+        "tilix",
+        "terminator",
+        "jetbrains",
+        "idea",
+        "pycharm",
+        "webstorm",
+        "clion",
+        "goland",
+        "rider",
+        "android-studio",
+        "kdevelop",
+        "qtcreator",
+        "neovide",
+        "emacs",
+        "sublime_text",
+        "lapce",
+        "helix"
+      ],
+      "titleKeywords": [
+        "github.com",
+        "gitlab",
+        "stack overflow",
+        "- nvim",
+        "vim ",
+        "codepen",
+        "replit"
+      ]
+    },
+    "browser": {
+      "classes": [
+        "msedge",
+        "chrome",
+        "operagx",
+        "firefox",
+        "librewolf",
+        "floorp",
+        "zen",
+        "waterfox",
+        "chromium",
+        "google-chrome",
+        "brave",
+        "vivaldi",
+        "opera",
+        "microsoft-edge",
+        "falkon",
+        "epiphany",
+        "konqueror",
+        "thorium"
+      ],
+      "titleKeywords": []
+    },
+    "videoPlayer": {
+      "classes": [
+        "mpc-hc64",
+        "mpc-be64",
+        "potplayermini64",
+        "wmplayer",
+        "video.ui",
+        "microsoft.media.player",
+        "mpv",
+        "vlc",
+        "celluloid",
+        "haruna",
+        "smplayer",
+        "totem",
+        "dragon",
+        "kodi",
+        "stremio",
+        "jellyfin",
+        "freetube",
+        "plex",
+        "showtime"
+      ],
+      "titleKeywords": [
+        "youtube",
+        "netflix",
+        "prime video",
+        "disney+",
+        "twitch",
+        "crunchyroll"
+      ]
+    },
+    "games": {
+      "classes": [
+        "steam_app_",
+        "gamescope",
+        "minecraft",
+        "retroarch",
+        "dolphin-emu",
+        "pcsx2",
+        "rpcs3",
+        "yuzu",
+        "ryujinx",
+        "wine",
+        ".exe"
+      ],
+      "titleKeywords": [],
+      "processes": [
+        "gamescope",
+        "gamescope-wl",
+        "gamemoded"
+      ]
+    }
+  },
+  "priority": [
+    "video",
+    "gaming",
+    "idle",
+    "heavyLoad",
+    "writing",
+    "coding",
+    "music",
+    "browsing",
+    "default"
+  ],
+  "activities": {
+    "video": {
+      "label": "Vendo vídeo",
+      "when": {
+        "mediaPlaying": true,
+        "game": false,
+        "anyOf": [
+          {
+            "fullscreen": true,
+            "app": [
+              "browser",
+              "videoPlayer"
+            ]
+          },
+          {
+            "app": "videoPlayer"
+          }
+        ]
+      },
+      "reaction": {
+        "sustain": "hidePaper",
+        "random": [],
+        "phraseChance": 0
+      }
+    },
+    "gaming": {
+      "label": "Jogando / tela cheia",
+      "when": {
+        "anyOf": [
+          {
+            "game": true
+          },
+          {
+            "fullscreen": true
+          }
+        ]
+      },
+      "reaction": {
+        "hideWindow": true,
+        "exitAnimation": "hideZoom",
+        "returnAnimation": "showBicycle",
+        "random": [],
+        "phraseChance": 0
+      }
+    },
+    "idle": {
+      "label": "Ocioso",
+      "when": {
+        "idleMinMs": 180000
+      },
+      "reaction": {
+        "sustain": "sleep",
+        "random": [
+          "#entediado"
+        ],
+        "phraseChance": 0
+      },
+      "onLeave": {
+        "phrases": "back",
+        "animation": "surprised"
+      }
+    },
+    "heavyLoad": {
+      "label": "PC pesado",
+      "when": {
+        "cpuMinPercent": 85,
+        "cpuSustainMs": 15000
+      },
+      "reaction": {
+        "sustain": "atom",
+        "random": [],
+        "phraseChance": 0.5,
+        "phrases": "heavyLoad"
+      }
+    },
+    "writing": {
+      "label": "Escrevendo",
+      "when": {
+        "app": "writing",
+        "minKpm": 40,
+        "fallbackActiveMs": 10000
+      },
+      "reaction": {
+        "random": [
+          "writing",
+          "writing",
+          "explain",
+          "congratulate",
+          "headScratch",
+          "#idle"
+        ],
+        "phraseChance": 0.35,
+        "phrases": "writing"
+      }
+    },
+    "coding": {
+      "label": "Programando",
+      "when": {
+        "app": "coding"
+      },
+      "reaction": {
+        "random": [
+          "reading",
+          "getTechy",
+          "atom",
+          "explain",
+          "headScratch",
+          "congratulate",
+          "#idle"
+        ],
+        "phraseChance": 0.3,
+        "phrases": "coding"
+      }
+    },
+    "music": {
+      "label": "Ouvindo música",
+      "when": {
+        "mediaPlaying": true
+      },
+      "reaction": {
+        "sustain": [
+          "headphones",
+          "headphones2"
+        ],
+        "random": [],
+        "phraseChance": 0.15,
+        "phrases": "music",
+        "songPhraseChance": 0.35
+      }
+    },
+    "browsing": {
+      "label": "Navegando",
+      "when": {
+        "app": "browser",
+        "maxKpm": 80
+      },
+      "reaction": {
+        "random": [
+          "telescope",
+          "telescope",
+          "sideToSide",
+          "artsy",
+          "#idle"
+        ],
+        "phraseChance": 0.25,
+        "phrases": "browsing"
+      }
+    },
+    "default": {
+      "label": "Nada em especial",
+      "when": {},
+      "reaction": {
+        "random": [
+          "#random"
+        ],
+        "phraseChance": 0.15,
+        "phrases": "default"
+      }
+    }
+  },
+  "events": {
+    "_leia": "Eventos (não são atividades): cada um pode ser ligado/desligado aqui ou pelo menu > Eventos. 'phrases' = categoria de phrases.json; 'chance' = probabilidade de falar (sempre respeitando o limite de 1 balão a cada 5 min, exceto 'urgent'); 'cooldownMs' = intervalo mínimo entre reações ao mesmo evento.",
+    "notification": {
+      "label": "Notificação recebida",
+      "enabled": true,
+      "animation": "alert",
+      "phrases": "ev_notification",
+      "chance": 0.25,
+      "cooldownMs": 300000
+    },
+    "download": {
+      "label": "Download terminou",
+      "enabled": true,
+      "animation": "congratulate",
+      "phrases": "ev_download",
+      "chance": 0.7,
+      "cooldownMs": 60000
+    },
+    "batteryLow": {
+      "label": "Bateria fraca",
+      "enabled": true,
+      "animation": "alert",
+      "phrases": "ev_batteryLow",
+      "chance": 1,
+      "cooldownMs": 900000,
+      "urgent": true
+    },
+    "batteryCharging": {
+      "label": "Carregador conectado",
+      "enabled": true,
+      "animation": "congratulate",
+      "phrases": "ev_charging",
+      "chance": 0.5,
+      "cooldownMs": 600000
+    },
+    "clipboardLink": {
+      "label": "Link copiado",
+      "enabled": false,
+      "animation": "telescope",
+      "phrases": "ev_clipboardLink",
+      "chance": 0.4,
+      "cooldownMs": 600000
+    },
+    "clipboardError": {
+      "label": "Erro copiado",
+      "enabled": false,
+      "animation": "headScratch",
+      "phrases": "ev_clipboardError",
+      "chance": 0.9,
+      "cooldownMs": 300000
+    },
+    "screenshot": {
+      "label": "Captura de tela",
+      "enabled": true,
+      "animation": "surprised",
+      "phrases": "ev_screenshot",
+      "chance": 0.5,
+      "cooldownMs": 300000
+    },
+    "networkDown": {
+      "label": "Internet caiu",
+      "enabled": true,
+      "animation": "alert",
+      "phrases": "ev_networkDown",
+      "chance": 1,
+      "cooldownMs": 300000,
+      "urgent": true
+    },
+    "networkUp": {
+      "label": "Internet voltou",
+      "enabled": true,
+      "animation": "congratulate",
+      "phrases": "ev_networkUp",
+      "chance": 0.8,
+      "cooldownMs": 300000
+    },
+    "gitCommit": {
+      "label": "git commit",
+      "enabled": true,
+      "animation": "congratulate",
+      "phrases": "ev_gitCommit",
+      "chance": 0.6,
+      "cooldownMs": 120000
+    },
+    "custom": {
+      "label": "clippy-notify (outros)",
+      "enabled": true,
+      "animation": "explain",
+      "phrases": "ev_custom",
+      "chance": 0.6,
+      "cooldownMs": 60000
+    }
+  },
+  "clipboard": {
+    "_leia": "Só é lido se um dos eventos de área de transferência estiver ligado. O conteúdo nunca é guardado nem logado.",
+    "pollMs": 3000,
+    "errorPatterns": [
+      "error",
+      "erro",
+      "exception",
+      "traceback",
+      "failed",
+      "falhou",
+      "segmentation fault",
+      "panic:",
+      "undefined is not",
+      "cannot find",
+      "no such file",
+      "permission denied",
+      "ENOENT",
+      "EACCES"
+    ]
+  },
+  "downloads": {
+    "ignoreExtensions": [
+      ".part",
+      ".crdownload",
+      ".tmp",
+      ".download",
+      ".opdownload",
+      ".partial"
+    ],
+    "settleMs": 2500
+  },
+  "screenshots": {
+    "folders": [
+      "Screenshots",
+      "Capturas de tela",
+      "Capturas de Tela"
+    ]
+  },
+  "pomodoro": {
+    "focusMin": 25,
+    "breakMin": 5,
+    "longBreakMin": 15,
+    "longEvery": 4,
+    "autoContinueMs": 120000
+  },
+  "placement": {
+    "_leia": "Arremesso e sentar na janela. throwMinSpeed em px/s; perchRightMargin = distância do canto direito da janela (para não cobrir os botões da barra de título).",
+    "throwMinSpeed": 650,
+    "perchRightMargin": 150,
+    "perchSink": 12
+  },
+  "routine": {
+    "_leia": "Rotina do dia (v1.3). Itens com from/to falam uma vez por dia nesse horário; itens com everyMin repetem a cada N minutos enquanto você usa o PC. 'weekdays' 0=domingo...6=sábado. Liga/desliga pelo menu > Rotina. Respeita o limite de 1 balão a cada 5 min e o modo silencioso.",
+    "almoco": {
+      "label": "Hora do almoço",
+      "from": "12:00",
+      "to": "13:30",
+      "phrases": "routine_almoco",
+      "animation": "alert",
+      "enabled": true
+    },
+    "cafe": {
+      "label": "Café da tarde",
+      "from": "15:00",
+      "to": "16:00",
+      "phrases": "routine_cafe",
+      "animation": "headScratch",
+      "enabled": true
+    },
+    "fimExpediente": {
+      "label": "Fim do expediente",
+      "from": "18:00",
+      "to": "19:00",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "phrases": "routine_fimExpediente",
+      "animation": "congratulate",
+      "enabled": true
+    },
+    "agua": {
+      "label": "Beber água (a cada 90 min)",
+      "everyMin": 90,
+      "phrases": "routine_agua",
+      "animation": "alert",
+      "enabled": false
+    },
+    "postura": {
+      "label": "Postura e piscar (a cada 60 min)",
+      "everyMin": 60,
+      "phrases": "routine_postura",
+      "animation": "explain",
+      "enabled": false
+    }
+  },
+  "reactions": {
+    "_leia": "Reações ao mouse e ao teclado (v1.3). pet = deixar o mouse parado sobre o Clippy; tickle = balançar o mouse sobre ele; startle = cursor passando muito rápido perto; typingSpree = digitação muito rápida por um tempo (só a contagem de teclas por minuto).",
+    "pet": {
+      "enabled": true,
+      "holdMs": 1600,
+      "cooldownMs": 20000,
+      "speakChance": 0.6,
+      "animation": "idleEyesClosed"
+    },
+    "tickle": {
+      "enabled": true,
+      "cooldownMs": 8000,
+      "animation": "sideToSide"
+    },
+    "startle": {
+      "enabled": true,
+      "minSpeed": 2600,
+      "radius": 150,
+      "cooldownMs": 60000,
+      "speakChance": 0.35,
+      "animation": "surprised"
+    },
+    "typingSpree": {
+      "enabled": true,
+      "minKpm": 300,
+      "sustainMs": 20000,
+      "cooldownMs": 1800000,
+      "animation": "congratulate"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+[Unit]
+Description=Clippy input activity counter (conta teclas/mouse, nunca registra quais)
+Documentation=file:///usr/share/doc/clippy-companion/README.md
+After=systemd-sysusers.service systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/clippy-inputd -s /run/clippy/input.sock -m 0660
+Restart=on-failure
+RestartSec=3
+
+# Usuário dedicado, sem login. O acesso de LEITURA aos teclados/mouses vem da
+# regra udev 70-clippy-inputd.rules (ACL só para este usuário), não do grupo "input".
+User=clippy-inputd
+# O socket fica com o grupo "clippy": só quem estiver nesse grupo consegue ler os números.
+Group=clippy
+RuntimeDirectory=clippy
+RuntimeDirectoryMode=0750
+UMask=0007
+
+# --- dispositivos: só leitura de /dev/input/event* ---
+DevicePolicy=closed
+DeviceAllow=char-input r
+
+# --- isolamento ---
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateNetwork=yes
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount @clock @debug @module @reboot @swap @raw-io
+
+[Install]
+WantedBy=multi-user.target

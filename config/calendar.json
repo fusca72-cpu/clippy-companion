@@ -1,0 +1,30 @@
+{
+  "_leia": "Feriados nacionais do Brasil. 'easterBased' usa o deslocamento em dias a partir do Domingo de Páscoa (calculado todo ano). 'weekday': day 0=domingo ... 6=sábado.",
+  "fixed": [
+    { "id": "anoNovo", "date": "01-01", "name": "Confraternização Universal", "phrases": "holiday_anoNovo", "mood": "feliz" },
+    { "id": "tiradentes", "date": "04-21", "name": "Tiradentes", "phrases": "holiday" },
+    { "id": "trabalho", "date": "05-01", "name": "Dia do Trabalho", "phrases": "holiday_trabalho" },
+    { "id": "independencia", "date": "09-07", "name": "Independência do Brasil", "phrases": "holiday" },
+    { "id": "aparecida", "date": "10-12", "name": "Nossa Senhora Aparecida / Dia das Crianças", "phrases": "holiday_criancas", "mood": "feliz" },
+    { "id": "finados", "date": "11-02", "name": "Finados", "phrases": "holiday_calmo" },
+    { "id": "republica", "date": "11-15", "name": "Proclamação da República", "phrases": "holiday" },
+    { "id": "conscienciaNegra", "date": "11-20", "name": "Dia da Consciência Negra", "phrases": "holiday" },
+    { "id": "vesperaNatal", "date": "12-24", "name": "Véspera de Natal", "phrases": "holiday_natal", "mood": "feliz" },
+    { "id": "natal", "date": "12-25", "name": "Natal", "phrases": "holiday_natal", "mood": "feliz" },
+    { "id": "reveillon", "date": "12-31", "name": "Réveillon", "phrases": "holiday_reveillon", "mood": "feliz" }
+  ],
+  "easterBased": [
+    { "id": "carnavalSeg", "offset": -48, "name": "Segunda de Carnaval", "phrases": "holiday_carnaval", "mood": "feliz" },
+    { "id": "carnaval", "offset": -47, "name": "Carnaval", "phrases": "holiday_carnaval", "mood": "feliz" },
+    { "id": "cinzas", "offset": -46, "name": "Quarta-feira de Cinzas", "phrases": "holiday_cinzas" },
+    { "id": "sextaSanta", "offset": -2, "name": "Sexta-feira Santa", "phrases": "holiday_calmo" },
+    { "id": "pascoa", "offset": 0, "name": "Páscoa", "phrases": "holiday_pascoa", "mood": "feliz" },
+    { "id": "corpusChristi", "offset": 60, "name": "Corpus Christi", "phrases": "holiday" }
+  ],
+  "weekday": [
+    { "id": "segundaManha", "day": 1, "fromHour": 6, "toHour": 11, "phrases": "segundaManha", "mood": "sonolento" },
+    { "id": "sextaTarde", "day": 5, "fromHour": 14, "toHour": 20, "phrases": "sextaTarde", "mood": "feliz" },
+    { "id": "domingo", "day": 0, "fromHour": 9, "toHour": 22, "phrases": "domingo" }
+  ],
+  "greeting": { "enabled": true, "phrasesByPart": { "madrugada": "greet_madrugada", "manha": "greet_manha", "tarde": "greet_tarde", "noite": "greet_noite" } }
+}

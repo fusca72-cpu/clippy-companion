@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'">
+<title>Clippy — viewer de quadros</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header>
+  <strong>Clippy viewer</strong>
+  <label>Zoom da grade <select id="gridZoom"><option value="0.5" selected>0,5x</option><option value="0.75">0,75x</option><option value="1">1x</option></select></label>
+  <label>Fundo <select id="bg"><option value="checker">xadrez</option><option value="dark">escuro</option><option value="light">claro</option><option value="magenta">magenta</option></select></label>
+  <button id="reload">Recarregar animations.json</button>
+  <span id="status"></span>
+</header>
+<main>
+  <section id="gridWrap"><div id="grid"></div></section>
+  <aside>
+    <div class="card">
+      <canvas id="preview" width="372" height="279"></canvas>
+      <div id="frameInfo">quadro —</div>
+    </div>
+    <div class="card">
+      <h3>Animações do animations.json</h3>
+      <select id="animList" size="10"></select>
+      <div class="row">
+        <button id="playAnim">▶ Tocar</button>
+        <label><input type="checkbox" id="sustain"> sustentar loop/hold</label>
+        <button id="release">Soltar</button>
+        <button id="stop">■</button>
+      </div>
+      <div id="animInfo" class="mono"></div>
+    </div>
+    <div class="card">
+      <h3>Sequência livre</h3>
+      <input id="seq" class="mono" placeholder="ex.: 9-14, 21:300, 0   (índice[:ms])">
+      <div class="row">
+        <button id="playSeq">▶ Tocar sequência</button>
+        <label><input type="checkbox" id="seqLoop"> repetir</label>
+        <button id="clearSeq">limpar</button>
+        <button id="copyJson">Copiar JSON</button>
+      </div>
+      <textarea id="jsonOut" class="mono" rows="3" readonly></textarea>
+      <p class="hint">Clique num quadro da grade para adicioná-lo à sequência.</p>
+    </div>
+    <div class="card">
+      <h3>Sinais do context-watcher (ao vivo, só na tela)</h3>
+      <table id="signals"></table>
+    </div>
+  </aside>
+</main>
+<script src="../spritesheet.js"></script>
+<script src="../renderer/player.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

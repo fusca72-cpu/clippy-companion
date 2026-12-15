@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Nada de rede: só arquivos locais -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'">
+<title>Clippy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="balloon" class="balloon hidden" role="status">
+    <div id="balloon-text"></div>
+    <div id="balloon-choices" class="hidden"></div>
+    <div class="tail"></div>
+  </div>
+  <canvas id="sprite"></canvas>
+  <script src="../spritesheet.js"></script>
+  <script src="player.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

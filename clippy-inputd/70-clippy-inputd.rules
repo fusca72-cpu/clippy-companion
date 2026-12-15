@@ -1,0 +1,7 @@
+# Dá ao usuário de sistema "clippy-inputd" permissão SOMENTE DE LEITURA (ACL "r")
+# nos nós /dev/input/event* de teclados, mouses e touchpads.
+# Nenhum outro usuário ganha acesso, e o seu usuário NÃO é adicionado ao grupo "input".
+# Precisa do pacote "acl" (setfacl) e roda depois de 60-input-id.rules (ID_INPUT_*).
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", RUN+="/usr/bin/setfacl -m u:clippy-inputd:r $env{DEVNAME}"
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", RUN+="/usr/bin/setfacl -m u:clippy-inputd:r $env{DEVNAME}"
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", RUN+="/usr/bin/setfacl -m u:clippy-inputd:r $env{DEVNAME}"

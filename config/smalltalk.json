@@ -1,0 +1,26 @@
+{
+  "_leia": "Conversa sem IA. Cada intenção tem 'rx' (expressão regular testada no texto em minúsculas e sem acentos) e 'phrases' (categoria de phrases.json). 'always': true responde mesmo com o chat de IA ligado (senão, com a IA ligada a mensagem vai para ela). 'mood' = evento de humor (personality.json → moodEvents). 'animation' = animação ao responder.",
+  "intents": [
+    { "id": "comoVai", "rx": "^(tudo\\s+(bem|bom|certo|joia|tranquilo)|como\\s+(vai|voce\\s+(esta|ta)|ce\\s+ta|tu\\s+ta|esta|ta)|beleza|blz|suave|de\\s+boa)\\s*\\??$", "special": "howAreYou" },
+    { "id": "oi", "rx": "^(oi+|ola|ole|e\\s*ai|eai|eae|salve|opa|hey|hello|alo|bom\\s+dia|boa\\s+tarde|boa\\s+noite|fala(\\s+(ai|clippy))?|oi\\s+clippy|ola\\s+clippy)[\\s!.,]*(clippy)?[\\s!.?]*$", "phrases": "st_oi", "animation": "explain" },
+    { "id": "obrigado", "rx": "^(muito\\s+)?(obrigad[oa]|valeu|vlw|brigad[oa]|obg|thanks|agradecid[oa])\\b", "phrases": "st_obrigado", "mood": "choice", "always": true, "animation": "congratulate" },
+    { "id": "quem", "rx": "(quem\\s+(e|eh)\\s+voce|qual\\s+(e\\s+)?(o\\s+)?seu\\s+nome|como\\s+voce\\s+se\\s+chama|o\\s+que\\s+voce\\s+e)\\s*\\??$", "phrases": "st_quem" },
+    { "id": "amor", "rx": "(te\\s+amo|amo\\s+voce|gosto\\s+(muito\\s+)?de\\s+voce|voce\\s+e\\s+(fofo|lindo|meu\\s+amigo)|meu\\s+melhor\\s+amigo)", "phrases": "st_amor", "mood": "pet", "always": true },
+    { "id": "ofensa", "rx": "(voce\\s+e\\s+|seu\\s+|clippy\\s+)(muito\\s+)?(burro|chato|inutil|idiota|feio|lixo|irritante|besta)|^(cala\\s+a\\s+boca|some\\s+daqui)", "phrases": "st_ofensa", "mood": "insult", "always": true, "animation": "alert" },
+    { "id": "tchau", "rx": "^(tchau|ate\\s+(mais|logo|amanha)|falou|fui|bye|adeus|flw)[\\s!.]*$", "phrases": "st_tchau", "always": true },
+    { "id": "risada", "rx": "^(k{3,}|(ha){2,}h?|(he){2,}|(hu){2,}|rs+|lol|rsrs+|hahaha+)[\\s!.]*$", "phrases": "st_risada", "always": true },
+    { "id": "elogio", "rx": "(voce\\s+e\\s+(demais|incrivel|o\\s+melhor|muito\\s+bom|top|legal|esperto|inteligente)|bom\\s+trabalho|mandou\\s+bem|parabens\\s+clippy)", "phrases": "st_elogio", "mood": "pet", "always": true, "animation": "congratulate" },
+    { "id": "idade", "rx": "(quantos\\s+anos\\s+voce\\s+tem|qual\\s+(e\\s+)?sua\\s+idade|quando\\s+voce\\s+nasceu)", "phrases": "st_idade" },
+    { "id": "existencial", "rx": "(voce\\s+(esta|e|ta)\\s+vivo|voce\\s+(sente|pensa|sonha)|voce\\s+tem\\s+sentimentos|voce\\s+e\\s+(uma\\s+)?(ia|robo|real))", "phrases": "st_existencial" },
+    { "id": "sentido", "rx": "(sentido\\s+da\\s+vida|resposta\\s+para\\s+tudo|^42$)", "phrases": "st_42" },
+    { "id": "cansado", "rx": "^(to|estou|tou|t[oô])\\s+(muito\\s+)?(cansad[oa]|exaust[oa]|com\\s+sono|morrendo\\s+de\\s+sono)", "phrases": "st_cansado", "always": true },
+    { "id": "fome", "rx": "^(to|estou|tou)\\s+(com\\s+|morrendo\\s+de\\s+)?fome", "phrases": "st_fome", "always": true },
+    { "id": "tedio", "rx": "^(to|estou|tou)\\s+(muito\\s+)?(entediad[oa]|de\\s+bobeira|sem\\s+nada\\s+pra\\s+fazer)|^que\\s+tedio", "phrases": "st_tedio", "always": true },
+    { "id": "triste", "rx": "^(to|estou|tou)\\s+(muito\\s+|meio\\s+|um\\s+pouco\\s+)?(triste|mal|desanimad[oa]|pra\\s+baixo|chatead[oa])", "phrases": "st_triste" },
+    { "id": "rivais", "rx": "(cortana|siri|alexa|chat\\s*gpt|gemini|copilot)", "phrases": "st_rivais" },
+    { "id": "linux", "rx": "(linux\\s+ou\\s+windows|windows\\s+ou\\s+linux|qual\\s+(seu\\s+)?sistema\\s+(favorito|preferido))", "phrases": "st_linux" },
+    { "id": "nostalgia", "rx": "(office\\s+97|anos\\s+90|saudade\\s+do\\s+office|disquete)", "phrases": "st_nostalgia" },
+    { "id": "sim", "rx": "^(sim|s|ok|okay|beleza|certo|claro|uhum|aham|pode\\s+ser)[\\s!.]*$", "phrases": "st_sim" },
+    { "id": "nao", "rx": "^(nao|n|nope|nem|deixa\\s+pra\\s+la|esquece)[\\s!.]*$", "phrases": "st_nao" }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "_leia": "Conquistas. 'stat' + 'min' = desbloqueia quando o contador chega a 'min'. Sem 'stat' = disparada por um evento especial no código. Só contadores são gravados (settings.json → stats).",
+  "list": [
+    {
+      "id": "primeiroClique",
+      "name": "Olá, mundo!",
+      "desc": "Clicou no Clippy pela primeira vez.",
+      "stat": "clicks",
+      "min": 1
+    },
+    {
+      "id": "cliques100",
+      "name": "Dedo nervoso",
+      "desc": "100 cliques no Clippy.",
+      "stat": "clicks",
+      "min": 100
+    },
+    {
+      "id": "cliques500",
+      "name": "Clicador profissional",
+      "desc": "500 cliques no Clippy.",
+      "stat": "clicks",
+      "min": 500
+    },
+    {
+      "id": "carinho1",
+      "name": "Mão amiga",
+      "desc": "Fez carinho no Clippy (deixe o mouse parado em cima dele).",
+      "stat": "pets",
+      "min": 1,
+      "hint": "Deixe o mouse parado em cima de mim..."
+    },
+    {
+      "id": "carinho25",
+      "name": "Clipe mimado",
+      "desc": "25 carinhos.",
+      "stat": "pets",
+      "min": 25
+    },
+    {
+      "id": "cocegas",
+      "name": "Cosquinha!",
+      "desc": "Fez cócegas no Clippy (balance o mouse em cima dele).",
+      "stat": "tickles",
+      "min": 1,
+      "hint": "Balance o mouse em cima de mim, rapidinho..."
+    },
+    {
+      "id": "arremesso1",
+      "name": "Lá vai!",
+      "desc": "Arremessou o Clippy.",
+      "stat": "throws",
+      "min": 1,
+      "hint": "Me arraste e solte com força."
+    },
+    {
+      "id": "arremesso25",
+      "name": "Clipe voador",
+      "desc": "25 arremessos.",
+      "stat": "throws",
+      "min": 25
+    },
+    {
+      "id": "tonto",
+      "name": "Tudo girando",
+      "desc": "Sacudiu o Clippy até ele ficar tonto.",
+      "stat": "shakes",
+      "min": 1
+    },
+    {
+      "id": "conversa1",
+      "name": "Papo de clipe",
+      "desc": "Conversou com o Clippy.",
+      "stat": "chats",
+      "min": 1
+    },
+    {
+      "id": "conversa50",
+      "name": "Confidente",
+      "desc": "50 conversas.",
+      "stat": "chats",
+      "min": 50
+    },
+    {
+      "id": "pomodoro1",
+      "name": "Foco total",
+      "desc": "Terminou um pomodoro.",
+      "stat": "pomodoros",
+      "min": 1
+    },
+    {
+      "id": "pomodoro10",
+      "name": "Mestre do tomate",
+      "desc": "10 pomodoros.",
+      "stat": "pomodoros",
+      "min": 10
+    },
+    {
+      "id": "pomodoro50",
+      "name": "Plantação de tomates",
+      "desc": "50 pomodoros.",
+      "stat": "pomodoros",
+      "min": 50
+    },
+    {
+      "id": "lembrete1",
+      "name": "Memória de elefante",
+      "desc": "Um lembrete disparou na hora certa.",
+      "stat": "reminders",
+      "min": 1
+    },
+    {
+      "id": "rpsVitoria",
+      "name": "Tesoura afiada",
+      "desc": "Ganhou do Clippy no pedra, papel, tesoura.",
+      "stat": "rpsWins",
+      "min": 1,
+      "hint": "Me desafie: \"pedra, papel, tesoura\"."
+    },
+    {
+      "id": "rpsVitoria10",
+      "name": "Imbatível",
+      "desc": "10 vitórias no pedra, papel, tesoura.",
+      "stat": "rpsWins",
+      "min": 10
+    },
+    {
+      "id": "adivinha1",
+      "name": "Vidente",
+      "desc": "Acertou o número secreto.",
+      "stat": "guessWins",
+      "min": 1,
+      "hint": "Diga \"adivinha o número\"."
+    },
+    {
+      "id": "adivinhaRapido",
+      "name": "Leitor de mentes",
+      "desc": "Acertou o número secreto em até 5 tentativas."
+    },
+    {
+      "id": "dados20",
+      "name": "Mestre do RPG",
+      "desc": "Rolou 20 dados.",
+      "stat": "dice",
+      "min": 20
+    },
+    {
+      "id": "critico",
+      "name": "Acerto crítico!",
+      "desc": "Tirou 20 num d20."
+    },
+    {
+      "id": "piadas10",
+      "name": "Plateia fiel",
+      "desc": "Ouviu 10 piadas do Clippy.",
+      "stat": "jokes",
+      "min": 10
+    },
+    {
+      "id": "charada",
+      "name": "Decifrador",
+      "desc": "Pediu 5 charadas.",
+      "stat": "riddles",
+      "min": 5
+    },
+    {
+      "id": "programas10",
+      "name": "Abre-te sésamo",
+      "desc": "Abriu 10 programas pelo Clippy.",
+      "stat": "appsOpened",
+      "min": 10
+    },
+    {
+      "id": "dias7",
+      "name": "Uma semana juntos",
+      "desc": "7 dias seguidos com o Clippy.",
+      "stat": "streak",
+      "min": 7
+    },
+    {
+      "id": "dias30",
+      "name": "Fiel escudeiro",
+      "desc": "30 dias seguidos com o Clippy.",
+      "stat": "streak",
+      "min": 30
+    },
+    {
+      "id": "diasTotal100",
+      "name": "Velhos amigos",
+      "desc": "100 dias com o Clippy (não precisa ser seguido).",
+      "stat": "days",
+      "min": 100
+    },
+    {
+      "id": "corujao",
+      "name": "Corujão",
+      "desc": "Falou com o Clippy entre meia-noite e 4 da manhã."
+    },
+    {
+      "id": "madrugador",
+      "name": "Madrugador",
+      "desc": "Falou com o Clippy antes das 6 da manhã."
+    },
+    {
+      "id": "fazendoAsPazes",
+      "name": "Fazendo as pazes",
+      "desc": "Fez carinho no Clippy logo depois de deixá-lo bravo."
+    },
+    {
+      "id": "truques",
+      "name": "Plateia de circo",
+      "desc": "Pediu 10 truques.",
+      "stat": "tricks",
+      "min": 10
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Regra de janela do KWin para importar manualmente em
+# Configurações do Sistema > Gerenciamento de janelas > Regras de janelas > Importar...
+# (O app já instala essa regra sozinho via kwriteconfig6; isto é só um plano B.)
+[Clippy Companion]
+Description=Clippy Companion
+wmclass=[Cc]lippy.?[Cc]ompanion
+wmclasscomplete=true
+wmclassmatch=3
+above=true
+aboverule=2
+skiptaskbar=true
+skiptaskbarrule=2
+skippager=true
+skippagerrule=2
+skipswitcher=true
+skipswitcherrule=2
+noborder=true
+noborderrule=2
+desktops=
+desktopsrule=2

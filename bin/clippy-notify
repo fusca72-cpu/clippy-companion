@@ -1,0 +1,13 @@
+#!/bin/sh
+# clippy-notify <evento> [texto curto]
+# Avisa o Clippy de algo que aconteceu (ex.: git-commit). Fala com o app pelo D-Bus de sessão.
+# Exemplos:  clippy-notify git-commit      clippy-notify build-ok "compilou!"
+ev=$(printf %s "${1:-custom}" | tr -cd 'A-Za-z0-9_.-' | cut -c1-40)
+[ $# -gt 0 ] && shift
+txt=$(printf %s "$*" | tr -d '"\\' | tr '\n\t' '  ' | cut -c1-80)
+json=$(printf '{"t":"notify","event":"%s","text":"%s"}' "$ev" "$txt")
+send_busctl() { command -v busctl >/dev/null 2>&1 && busctl --user call io.github.clippy.Companion /io/github/clippy/Companion io.github.clippy.Companion Event s "$json" >/dev/null 2>&1; }
+send_gdbus() { command -v gdbus >/dev/null 2>&1 && gdbus call --session --dest io.github.clippy.Companion --object-path /io/github/clippy/Companion --method io.github.clippy.Companion.Event "$json" >/dev/null 2>&1; }
+send_dbus() { command -v dbus-send >/dev/null 2>&1 && dbus-send --session --type=method_call --dest=io.github.clippy.Companion /io/github/clippy/Companion io.github.clippy.Companion.Event "string:$json" >/dev/null 2>&1; }
+send_busctl || send_gdbus || send_dbus
+exit 0

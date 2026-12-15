@@ -1,0 +1,37 @@
+_reload_input() {
+  # aplica a ACL somente-leitura (regra 70-clippy-inputd.rules) nos teclados/mouses já conectados
+  udevadm control --reload 2>/dev/null
+  udevadm trigger --subsystem-match=input --action=change 2>/dev/null
+}
+
+post_install() {
+  systemd-sysusers clippy-inputd.conf 2>/dev/null || systemd-sysusers
+  _reload_input
+  cat <<'MSG'
+
+==> Clippy Companion instalado.
+    Para a detecção completa de digitação/mouse (opcional):
+      sudo systemctl enable --now clippy-inputd
+      sudo gpasswd -a "$USER" clippy     # só libera LER o socket com os números agregados
+      (saia e entre de novo na sessão para o grupo valer)
+    Sem o daemon o app funciona em "modo de dedução" (editor em foco + não ocioso).
+
+MSG
+}
+
+post_upgrade() {
+  systemd-sysusers clippy-inputd.conf 2>/dev/null || systemd-sysusers
+  _reload_input
+  systemctl try-restart clippy-inputd.service 2>/dev/null || true
+}
+
+pre_remove() {
+  systemctl disable --now clippy-inputd.service 2>/dev/null || true
+}
+
+post_remove() {
+  udevadm control --reload 2>/dev/null
+  # remove a ACL que a regra tinha dado
+  for d in /dev/input/event*; do setfacl -x u:clippy-inputd "$d" 2>/dev/null; done
+  echo "==> A regra do KWin continua em ~/.config/kwinrulesrc (remova em Configurações > Regras de janelas, se quiser)."
+}
